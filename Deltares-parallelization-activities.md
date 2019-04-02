@@ -2,7 +2,7 @@
 
 2. Refactor gwf-gwf exchange to use exchange model - **Issue ???**
 
-3. Implement XT3D across models - **Issue ???**
+3. Implement XT3D across models; in doing so, follow the same order needed by parallelization (first determine connectivity for each half of exchange model and then merge them into the connectivity for the exchange model) - **Issue ???**
 
 4. Implement XT3D in exchange model only for equivalent to ghost node corrections - **Issue ???**
 
