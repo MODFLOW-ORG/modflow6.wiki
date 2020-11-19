@@ -6,7 +6,7 @@ Last updated November 5, 2020
 * Submit BMI paper for review
 * Submit paper on the Water Mover for review
 * Publish report on the Compaction and Subsidence Package
-* Submit Groundwater Transport Mode report for review
+* Submit Groundwater Transport Model report for review
 
 ## MODFLOW 6.2.2 (March 2021)
 * Release the Interface Model approach for coupling through exchanges
