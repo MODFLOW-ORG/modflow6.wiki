@@ -1,14 +1,14 @@
 # Tentative MODFLOW 6 Development Plans
 Last updated November 5, 2020
 
-## MODFLOW 6.2.1 (January 2021)
+## MODFLOW 6.2.1 (February 2021)
 * Formalization of the Basic Model Interface (BMI)
 * Submit BMI paper for review
 * Submit paper on the Water Mover for review
 * Publish report on the Compaction and Subsidence Package
 * Submit Groundwater Transport Model report for review
 
-## MODFLOW 6.2.2 (March 2021)
+## MODFLOW 6.2.2 (April 2021)
 * Release the Interface Model approach for coupling through exchanges
 * Creating packages from memory
 * Conductance recalculation as needed
