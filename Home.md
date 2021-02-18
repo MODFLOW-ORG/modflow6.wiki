@@ -1,5 +1,5 @@
 # Tentative MODFLOW 6 Development Plans
-Last updated November 5, 2020
+Last updated February 28, 2021
 
 ## MODFLOW 6.2.2 (April 2021)
 * Release the Interface Model approach for coupling through exchanges
