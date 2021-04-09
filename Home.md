@@ -1,8 +1,9 @@
 # Tentative MODFLOW 6 Development Plans
-Last updated February 18, 2021
+Last updated April 9, 2021
 
-## MODFLOW 6.2.2 (April 2021)
+## MODFLOW 6.2.2 (May 2021)
 * Release the Interface Model approach for coupling through exchanges
+* Adaptive time stepping
 * Creating packages from memory
 * Conductance recalculation as needed
 * Condense advanced package functionality into parent class
@@ -26,7 +27,6 @@ Last updated February 18, 2021
 
 ## Other efforts (perhaps MODFLOW 6.5.0)
 * Groundwater Heat Transport Model
-* Adaptive time stepping
 * Save state mechanism
 * Revised file input/output
 
