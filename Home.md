@@ -27,6 +27,7 @@ Last updated April 9, 2021
 
 ## Other efforts (perhaps MODFLOW 6.5.0)
 * Groundwater Heat Transport Model
+* Richard's equation
 * Save state mechanism
 * Revised file input/output
 
