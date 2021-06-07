@@ -1,7 +1,7 @@
 # Tentative MODFLOW 6 Development Plans
 Last updated April 9, 2021
 
-## MODFLOW 6.2.2 (May 2021)
+## MODFLOW 6.2.2 (Summer 2021)
 * Release the Interface Model approach for coupling through exchanges
 * Adaptive time stepping
 * Creating packages from memory
