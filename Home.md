@@ -1,7 +1,7 @@
 # Tentative MODFLOW 6 Development Plans
-Last updated September 8, 2021
+Last updated December 2, 2021
 
-## MODFLOW 6.3.0 (Fall 2021)
+## MODFLOW 6.3.0 (February 2022)
 * Release the Interface Model approach for coupling through exchanges
 * Node Property Flow (NPF) Package enhancements for the GWF Model
 * * Variable Hydraulic Conductivity with Depth (VKD) Capability
@@ -11,7 +11,7 @@ Last updated September 8, 2021
 * * Time-Variant Storage (TVS) Capability
 * SFR n-point cross section as alternative to rectangular channels
 
-## MODFLOW 6.4.0 (Early 2022)
+## MODFLOW 6.4.0 (Fall 2022)
 * Parallelization of multiple coupled models using the Message Passing Interface (MPI)
 * Particle Tracking (PRT) Model for structured and unstructured grids
 
