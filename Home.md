@@ -1,13 +1,11 @@
 # Tentative MODFLOW 6 Development Plans
-Last updated March 29, 2022
-
-## MODFLOW 6.4.0 (Fall 2022)
-* Particle Tracking (PRT) Model for structured and unstructured grids
-* XT3D by connection
+Last updated November 30, 2022
 
 ## MODFLOW 6.5.0 (Early 2023)
 * Parallelization of multiple coupled models using the Message Passing Interface (MPI)
 * Groundwater Heat Transport Model
+* Particle Tracking (PRT) Model for structured and unstructured grids
+* XT3D by connection
 
 ## Miscellaneous Ongoing Efforts
 * Creating packages from memory
