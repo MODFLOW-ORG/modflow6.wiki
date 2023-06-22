@@ -13,7 +13,6 @@ Last updated June 22, 2022
 * Creating packages from memory
 * Conductance recalculation as needed
 * Condense advanced package functionality into parent class
-* Alternative READASARRAYS input for MAW, SFR, LAK, UZF
 * Agricultural Demand (AG) Package using API
 
 ## Requested New Model Types
@@ -32,3 +31,5 @@ Last updated June 22, 2022
 * Allow solver settings to change by stress period [#589](https://github.com/MODFLOW-USGS/modflow6/issues/589), [#1001](https://github.com/MODFLOW-USGS/modflow6/issues/1001)
 * Allow Initial Conditions (IC) Package to optionally read heads for subsequent periods [#826](https://github.com/MODFLOW-USGS/modflow6/issues/826)
 * Steady state option for solute transport [#799](https://github.com/MODFLOW-USGS/modflow6/issues/799)
+* Alternative input format for MAW, SFR, LAK, UZF [#548](https://github.com/MODFLOW-USGS/modflow6/issues/548)
+
