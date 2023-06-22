@@ -29,6 +29,6 @@ Last updated June 22, 2022
 * Allow GWT IDOMAIN to be different from GWF IDOMAIN [#1129](https://github.com/MODFLOW-USGS/modflow6/issues/1129)
 * Add lag time to Water Mover [#1170](https://github.com/MODFLOW-USGS/modflow6/issues/1070)
 * Add observation utility for GWT SSM Package [#1014](https://github.com/MODFLOW-USGS/modflow6/issues/1014), [#1120](https://github.com/MODFLOW-USGS/modflow6/issues/1020)
-* Allow solver settings to change by stress period [#1001](https://github.com/MODFLOW-USGS/modflow6/issues/1001)
+* Allow solver settings to change by stress period [#589](https://github.com/MODFLOW-USGS/modflow6/issues/589), [#1001](https://github.com/MODFLOW-USGS/modflow6/issues/1001)
 * Allow Initial Conditions (IC) Package to optionally read heads for subsequent periods [#826](https://github.com/MODFLOW-USGS/modflow6/issues/826)
 * Steady state option for solute transport [#799](https://github.com/MODFLOW-USGS/modflow6/issues/799)
