@@ -18,7 +18,7 @@ Last updated June 22, 2022
 
 ## Requested New Model Types
 * Watershed Model
-# Surface Water Flow Model
+* Surface Water Flow Model
 * Richard's equation
 * Linear Network Flow Model
 
