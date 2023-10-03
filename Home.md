@@ -1,11 +1,6 @@
 # Tentative MODFLOW 6 Development Plans
-Last updated June 22, 2022
 
-## MODFLOW 6.4.2 (June 2023)
-* Bug fixes
-* Alpha release of parallelization of multiple coupled models using the Message Passing Interface (MPI)
-
-## MODFLOW 6.5.0 (August 2023)
+## MODFLOW 6.5.0
 * Groundwater Heat Transport Model
 * Particle Tracking (PRT) Model for structured and unstructured grids
 
