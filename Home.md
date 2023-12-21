@@ -2,7 +2,7 @@
 
 ## MODFLOW 6.5.0
 * Groundwater Heat Transport Model
-* Particle Tracking (PRT) Model for structured and unstructured grids
+* Particle Tracking (PRT) Model for structured and vertex grids
 
 ## Miscellaneous Ongoing Efforts
 * Creating packages from memory
