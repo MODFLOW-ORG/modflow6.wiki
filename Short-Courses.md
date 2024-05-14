@@ -1,4 +1,4 @@
-# Description
+# 2019 MODFLOW and More MODFLOW 6 Short Course
 This course introduces participants to the next generation of MODFLOW, called MODFLOW 6. MODFLOW 6 is the sixth core version of MODFLOW released by the U.S. Geological Survey (previous core versions were released in 1984, 1988, 1996, 2000, and 2005). The program was rewritten using an object-oriented approach and offers new flexibility for simulating complex hydrologic problems. MODFLOW 6 combines many of the capabilities found in MODFLOW-2005, MODFLOW-NWT, MODFLOW-USG, and MODFLOW-LGR, and provides a platform for adding new packages and models. MODFLOW 6 was released by the USGS in 2017 and can be downloaded from the USGS website.
 
 The purpose of this course is to present the new capabilities of MODFLOW 6.  The course consists of lectures, discussions, example problems and hands-on exercises designed to demonstrate MODFLOW 6 and its new capabilities.  Course participants will develop an understanding and working knowledge of:
