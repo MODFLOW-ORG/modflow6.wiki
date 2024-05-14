@@ -20,13 +20,13 @@ The purpose of this course is to present the new capabilities of MODFLOW 6.  The
   * Variable-Density Groundwater Flow
   * Linear Network Flow (LNF) Model
 
-# Instructors
+## Instructors
 * Langevin
 * Hughes
 * Provost
 * Panday
 
-# Topics
+## Topics
 * MODFLOW 6 overview
 * Input and output
 * Converter
@@ -45,39 +45,39 @@ The purpose of this course is to present the new capabilities of MODFLOW 6.  The
 
 # Exercises
 
-## Exercise 1. UzfLakSfrTest
+### Exercise 1. UzfLakSfrTest
 * Convert mf2005 to mf6
 * Split well package into multiple packages
 
-## Exercise 2. Observations and Time Series
+### Exercise 2. Observations and Time Series
 * Add observations to model
 * Add time series to model
 
-## Exercise 3. Advanced Packages (uzfp3_lakmvr_v2)
+### Exercise 3. Advanced Packages (uzfp3_lakmvr_v2)
 * UZF recharge analysis
 * Effect of pumpage
 * Increased pumpage
 * ZONEBUDGET
 
-## Exercise 4. Newton Raphson (nwtp3 and keating)
+### Exercise 4. Newton Raphson (nwtp3 and keating)
 * Traditional formulation, high recharge
 * Newton formulation, high recharge
 * Newton formulation, low recharge
 * Recharge through dry layers (keating)
 
-## Exercise 5. LGR model
+### Exercise 5. LGR model
 * Simple LGR model
 * LGR with SFR
 
-## Exercise 6. Advanced discretization
+### Exercise 6. Advanced discretization
 * DISV simple LGR
 * DISV with nested triangular grid
 * Biscayne aquifer (DISV quadtree grid)
 
-## Exercise 7. XT3D
+### Exercise 7. XT3D
 * DISV nested triangular mesh with XT3D
 * Anistropy
 * Groundwater whirls
 
-# Audience
+## Audience
 This course is suited for existing MODFLOW users interested in learning about this new version of MODFLOW and how to use it for complex hydrogeologic conditions.   Attendees will be required to bring a laptop computer (both Windows and Mac operating systems will be supported).  There will be an optional MODFLOW developer discussion at the end of the class if requested by attendees.
