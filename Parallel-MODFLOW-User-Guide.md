@@ -11,11 +11,11 @@ All packages and features supported, except for
 
 ## Parallel GWT
 All packages and features supported, except for
-* ...
+* MVT the solute transport mover across models
 
 ## Parallel GWE
 All packages and features supported, except for
-* ...
+* MVE the energy transport mover across models
 
 
 # Installation
