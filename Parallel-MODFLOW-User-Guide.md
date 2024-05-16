@@ -23,7 +23,7 @@ All packages and features supported, except for
 A distribution for Windows (`win64par.zip`) is made available as part of the nightly build. It can be downloaded from [this page](https://github.com/MODFLOW-USGS/modflow6-nightly-build/releases). Alternatively, if your system administrator allows it, you can install WSL on your Windows machine and follow the instructions for Linux below.
 
 ## Linux, MacOS
-For Linux and MacOS, you can build parallel MODFLOW yourself with the following recipe. It requires a modern fortran compiler (check the MODFLOW 6 github continuous integration workflows for supported compilers), a git client, and conda (or an alternative such as micromamba) installed.
+For Linux and MacOS, you can build parallel MODFLOW yourself with the following recipe. It needs to have a git client and conda (or an alternative such as micromamba) installed.
 
 ### Cloning MODFLOW Resources from GitHub
 First clone the GitHub repository for MODFLOW 6 to get the program source files
