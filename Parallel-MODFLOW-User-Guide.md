@@ -1,7 +1,9 @@
 # Introduction
 This guide describes the parallel capabilities in MODFLOW. Because these capabilities have recently been developed, this will be a living document for now.
 
-# Applicability
+# When to use
+The extended version of the MODFLOW program with the option to run a simulation in parallel is available as a separate executable. The parallelization is based on decomposition of the simulation domain and distributed memory computing with the message passing interface (MPI). The parallel option can be used to speed up a simulation run over a large spatial domain. The size and topology of the simulated domain largely determine the efficiency of the speedup. A first general rule is that the ratio between the number of nodes (unknowns) in the domain and the targeted number of CPU cores should not go below 25000. Another application is for cases where the model does not fit into the memory available to a single processor. This is typical for the simulation of a continental-scale area.
+
 Parallel MODFLOW has been designed as a generic component that is targeted to be used for all hydrologic models in the MODFLOW 6 simulator. It is (near) feature complete: every package and formulation in the serial simulation is available in a parallel setup. The few exceptions to this rule will be documented here. The currently supported process models are GWF, GWT, and GWE.
 
 ## Parallel GWF
@@ -82,6 +84,11 @@ If everything is working properly, then the last command should show that the te
 The installation from sources in described in more detail in the [PARALLEL.md](https://github.com/MODFLOW-USGS/modflow6/blob/develop/PARALLEL.md) file.
 
 # Getting started
+The following command runs MODFLOW in parallel on 8 cores
+```
+mpiexec -np 8 mf6 -p
+```
+## Courses on parallel MODFLOW
 There have been two classes on parallel MODFLOW in 2023. The presentation material and the exercises are a good starting point for running simulations with MODFLOW in parallel.
 
 [1-Day parallel MODFLOW 6 class in Delft, Netherlands](https://github.com/mjr-deltares/parallel-modflow-dsd23)
