@@ -24,7 +24,12 @@ All packages and features supported, except for
 The parallel run mode is available as part of a separate executable that extends the serial program. It can be downloaded or built from sources depending on the target OS and the available software environment. There are two major external dependencies to the program that need to be available on the system: the MPI library for communication between the processes and the PETSc library (https://petsc.org/release/) for the parallel iterative solution.
 
 ## Windows
-A distribution for Windows (`win64par.zip`) is made available as part of the nightly build. It can be downloaded from [this page](https://github.com/MODFLOW-USGS/modflow6-nightly-build/releases). Alternatively, if your system administrator allows it, you can install WSL on your Windows machine and follow the instructions for Linux below.
+A distribution for Windows (`win64par.zip`) is made available as part of the nightly build. It can be downloaded from [this page](https://github.com/MODFLOW-USGS/modflow6-nightly-build/releases). For users of FloPy, it can be installed with the `get-modflow` utility as well with the command
+```
+get-modflow /path/to/bin --repo modflow6-nightly-build --ostag win64par
+```
+
+Alternatively, if your system administrator allows it, you can install WSL on your Windows machine and follow the instructions for Linux below.
 
 ## Linux, MacOS
 For Linux and MacOS, you can build parallel MODFLOW yourself with the following recipe. It needs to have a git client and conda (or an alternative such as micromamba) installed.
