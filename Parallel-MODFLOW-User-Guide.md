@@ -84,10 +84,17 @@ If everything is working properly, then the last command should show that the te
 The installation from sources in described in more detail in the [PARALLEL.md](https://github.com/MODFLOW-USGS/modflow6/blob/develop/PARALLEL.md) file.
 
 # Getting started
+
+## Preparing a model
+
+## Running the program
+
 The following command runs MODFLOW in parallel on 8 cores
 ```
 mpiexec -np 8 mf6 -p
 ```
+## Postprocessing results
+
 ## Courses on parallel MODFLOW
 There have been two classes on parallel MODFLOW in 2023. The presentation material and the exercises are a good starting point for running simulations with MODFLOW in parallel.
 
