@@ -2,7 +2,7 @@
 This guide describes the parallel capabilities in MODFLOW. Because these capabilities have recently been developed, this will be a living document for now.
 
 # When to use
-The extended version of the MODFLOW program with the option to run a simulation in parallel is available as a separate executable. The parallelization is based on decomposition of the simulation domain and distributed memory computing with the message passing interface (MPI). The parallel option can be used to speed up a simulation run over a large spatial domain. The size and topology of the simulated domain largely determine the efficiency of the speedup. A first general rule is that the ratio between the number of nodes (unknowns) in the domain and the targeted number of CPU cores should not go below 25000. Another application is for cases where the model does not fit into the memory available to a single processor. This is typical for the simulation of a continental-scale area.
+The parallelization of MODFLOW is based on decomposition of the simulation domain and distributed memory computing with the message passing interface (MPI). The parallel run mode can be used to speed up a simulation run over a large spatial domain. The size and topology of the simulated domain largely determine the efficiency of the speedup. A first general rule is that the ratio between the number of nodes (unknowns) in the domain and the targeted number of CPU cores should not go below 25000. Another application is for cases where the model does not fit into the memory available to a single processor. This is typical for the simulation of a continental-scale area.
 
 Parallel MODFLOW has been designed as a generic component that is targeted to be used for all hydrologic models in the MODFLOW 6 simulator. It is (near) feature complete: every package and formulation in the serial simulation is available in a parallel setup. The few exceptions to this rule will be documented here. The currently supported process models are GWF, GWT, and GWE.
 
@@ -21,6 +21,8 @@ All packages and features supported, except for
 
 
 # Installation
+The parallel run mode is available as part of a separate executable that extends the serial program. It can be downloaded or built from sources depending on the target OS and the available software environment. There are two major external dependencies to the program that need to be available on the system: the MPI library for communication between the processes and the PETSc library (https://petsc.org/release/) for the parallel iterative solution.
+
 ## Windows
 A distribution for Windows (`win64par.zip`) is made available as part of the nightly build. It can be downloaded from [this page](https://github.com/MODFLOW-USGS/modflow6-nightly-build/releases). Alternatively, if your system administrator allows it, you can install WSL on your Windows machine and follow the instructions for Linux below.
 
