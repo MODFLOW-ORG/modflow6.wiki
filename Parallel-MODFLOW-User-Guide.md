@@ -102,7 +102,7 @@ mpiexec -np 8 mf6 -p
 ```
 ## Postprocessing results
 
-## Courses on parallel MODFLOW
+# Courses on parallel MODFLOW
 There have been two classes on parallel MODFLOW in 2023. The presentation material and the exercises are a good starting point for running simulations with MODFLOW in parallel.
 
 [1-Day parallel MODFLOW 6 class in Delft, Netherlands](https://github.com/mjr-deltares/parallel-modflow-dsd23)
