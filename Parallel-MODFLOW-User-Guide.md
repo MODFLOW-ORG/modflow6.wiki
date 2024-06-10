@@ -109,6 +109,8 @@ There have been two classes on parallel MODFLOW in 2023. The presentation materi
 
 [2-Day parallel MODFLOW 6 class in Lakewood, CO](https://github.com/jdhughes-usgs/parallel-modflow6-class)
 
+[2-Day MODFLOW 6 and FloPy class at the 2024 MODFLOW and More Conference in Princeton, NJ](https://github.com/langevin-usgs/modflow-training-princeton2024)
+
 Basic examples scripted in FloPy, mostly consisting of synthetic models, are part of the autotest suite of MODFLOW 6 and can be a useful reference. The parallel test cases follow the file pattern `test_par_*.py` and can be found in the folder [autotest](https://github.com/MODFLOW-USGS/modflow6/tree/develop/autotest)
 
 # Limitations and Known issues
