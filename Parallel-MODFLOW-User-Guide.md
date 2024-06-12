@@ -102,15 +102,17 @@ mpiexec -np 8 mf6 -p
 ```
 ## Postprocessing results
 
-# Courses on parallel MODFLOW
-There have been two classes on parallel MODFLOW in 2023. The presentation material and the exercises are a good starting point for running simulations with MODFLOW in parallel.
+# Other Resources
+## Courses on parallel MODFLOW
+There have been three classes on parallel MODFLOW to date. The presentation material and the exercises are a good starting point for running simulations with MODFLOW in parallel.
 
-[1-Day parallel MODFLOW 6 class in Delft, Netherlands](https://github.com/mjr-deltares/parallel-modflow-dsd23)
+* May '24: [2-Day MODFLOW 6 and FloPy class at the 2024 MODFLOW and More Conference in Princeton, NJ](https://github.com/langevin-usgs/modflow-training-princeton2024)
 
-[2-Day parallel MODFLOW 6 class in Lakewood, CO](https://github.com/jdhughes-usgs/parallel-modflow6-class)
+* Nov '23: [1-Day parallel MODFLOW 6 class in Delft, Netherlands](https://github.com/mjr-deltares/parallel-modflow-dsd23)
 
-[2-Day MODFLOW 6 and FloPy class at the 2024 MODFLOW and More Conference in Princeton, NJ](https://github.com/langevin-usgs/modflow-training-princeton2024)
+* Jul '23: [2-Day parallel MODFLOW 6 class in Lakewood, CO](https://github.com/jdhughes-usgs/parallel-modflow6-class)
 
+## Autotests
 Basic examples scripted in FloPy, mostly consisting of synthetic models, are part of the autotest suite of MODFLOW 6 and can be a useful reference. The parallel test cases follow the file pattern `test_par_*.py` and can be found in the folder [autotest](https://github.com/MODFLOW-USGS/modflow6/tree/develop/autotest)
 
 # Limitations and Known issues
