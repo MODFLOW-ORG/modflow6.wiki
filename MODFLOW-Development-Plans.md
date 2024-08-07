@@ -1,8 +1,8 @@
 # Tentative MODFLOW 6 Development Plans
 
-## MODFLOW 6.5.0
-* Groundwater Heat Transport Model
-* Particle Tracking (PRT) Model for structured and vertex grids
+## MODFLOW 6.6.0
+* NetCDF input and output
+* Surface Water Flow (SWF) Model
 
 ## Miscellaneous Ongoing Efforts
 * Creating packages from memory
