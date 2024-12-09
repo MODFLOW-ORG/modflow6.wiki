@@ -1,8 +1,8 @@
 # Tentative MODFLOW 6 Development Plans
 
-## MODFLOW 6.5.0
-* Groundwater Heat Transport Model
-* Particle Tracking (PRT) Model for structured and vertex grids
+## MODFLOW 6.6.0
+* NetCDF input and output
+* Surface Water Flow (SWF) Model
 
 ## Miscellaneous Ongoing Efforts
 * Creating packages from memory
@@ -27,4 +27,5 @@
 * Allow Initial Conditions (IC) Package to optionally read heads for subsequent periods [#826](https://github.com/MODFLOW-USGS/modflow6/issues/826)
 * Steady state option for solute transport [#799](https://github.com/MODFLOW-USGS/modflow6/issues/799)
 * Alternative input format for MAW, SFR, LAK, UZF [#548](https://github.com/MODFLOW-USGS/modflow6/issues/548)
+* Support multiple `OPEN/CLOSE` statements within a `PERIODDATA` input block [#2026](https://github.com/MODFLOW-USGS/modflow6/discussions/2026)
 

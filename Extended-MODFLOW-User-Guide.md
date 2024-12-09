@@ -7,6 +7,8 @@ This guide describes how to run the extended version of MODFLOW 6 to utilize the
 The extended edition is a true extension in that it provides these extra features and still contains all functionality available in the standard executable. Any simulation input configuration that is valid for standard MODFLOW 6 is compatible with this extended version. Reversely, any simulation set up to be run in parallel, can be run with the standard executable.
 
 # Installation
+The parallel run mode is available as part of a separate executable that extends the serial program. It can be downloaded or built from sources depending on the target OS and the available software environment. There are two major external dependencies to the program that need to be available on the system: the MPI library for communication between the processes and the PETSc library (https://petsc.org/release/) for the parallel iterative solution.
+
 ## Windows
 A distribution for Windows (`win64ext.zip`) is made available as part of the nightly build. It can be downloaded from [this page](https://github.com/MODFLOW-USGS/modflow6-nightly-build/releases). Alternatively, if your system administrator allows it, you can install WSL on your Windows machine and follow the instructions for Linux below.
 
@@ -72,12 +74,28 @@ If everything is working properly, then the last command should show that the te
 The installation from sources in described in more detail in the [PARALLEL.md](https://github.com/MODFLOW-USGS/modflow6/blob/develop/PARALLEL.md) file.
 
 # Getting started
-There have been two classes on parallel MODFLOW in 2023. The presentation material and the exercises are a good starting point for running simulations with MODFLOW in parallel.
 
-[1-Day parallel MODFLOW 6 class in Delft, Netherlands](https://github.com/mjr-deltares/parallel-modflow-dsd23)
+## Preparing a model
 
-[2-Day parallel MODFLOW 6 class in Lakewood, CO](https://github.com/jdhughes-usgs/parallel-modflow6-class)
+## Running the program
 
+The following command runs MODFLOW in parallel on 8 cores
+```
+mpiexec -np 8 mf6 -p
+```
+## Postprocessing results
+
+# Other Resources
+## Courses on parallel MODFLOW
+There have been three classes on parallel MODFLOW to date. The presentation material and the exercises are a good starting point for running simulations with MODFLOW in parallel.
+
+* May '24: [2-Day MODFLOW 6 and FloPy class at the 2024 MODFLOW and More Conference in Princeton, NJ](https://github.com/langevin-usgs/modflow-training-princeton2024)
+
+* Nov '23: [1-Day parallel MODFLOW 6 class in Delft, Netherlands](https://github.com/mjr-deltares/parallel-modflow-dsd23)
+
+* Jul '23: [2-Day parallel MODFLOW 6 class in Lakewood, CO](https://github.com/jdhughes-usgs/parallel-modflow6-class)
+
+## Autotests
 Basic examples scripted in FloPy, mostly consisting of synthetic models, are part of the autotest suite of MODFLOW 6 and can be a useful reference. The parallel test cases follow the file pattern `test_par_*.py` and can be found in the folder [autotest](https://github.com/MODFLOW-USGS/modflow6/tree/develop/autotest)
 
 
