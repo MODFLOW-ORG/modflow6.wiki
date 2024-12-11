@@ -71,23 +71,123 @@ meson install -C builddir
 meson test --verbose --no-rebuild -C builddir
 ```
 
-If everything is working properly, then the last command should show that the tests completed ok and without errors.
+If everything is working properly, then the last command should show that the 
+tests completed ok and without errors.
 
 ### Custom installations
-The installation from sources in described in more detail in the [PARALLEL.md](https://github.com/MODFLOW-USGS/modflow6/blob/develop/PARALLEL.md) file.
+The installation from sources in described in more detail in the 
+[PARALLEL.md](https://github.com/MODFLOW-USGS/modflow6/blob/develop/PARALLEL.md) file.
 
 # Getting started with Parallel MODFLOW
+This section contains a full workflow example for using Parallel MODFLOW. 
+It is based on the [FloPy](https://github.com/modflowpy/flopy) package to 
+pre- and post-process the data.
 
-## Setting up the model
+## Running a simple model in parallel
+The following code snippet sets up a simple 1x1x10 strip model with 
+constant head boundaries on either side, runs the simulation, and plots
+the resulting hydraulic head.
 
-## Running the program
+```python
+# import packages
+import flopy
+import numpy as np
+import matplotlib.pyplot as plt
 
-The following command runs MODFLOW in parallel on 8 cores
+# set up the strip model
+ws = "strip"
+name = "strip"
+sim = flopy.mf6.MFSimulation(sim_name=name, sim_ws=ws, exe_name='mf6')
+tdis = flopy.mf6.ModflowTdis(sim)
+ims = flopy.mf6.ModflowIms(sim, inner_dvclose=0.0001, outer_dvclose=0.001)
+gwf = flopy.mf6.ModflowGwf(sim, modelname=name)
+dis = flopy.mf6.ModflowGwfdis(gwf, nlay=1, nrow=1, ncol=10)
+ic = flopy.mf6.ModflowGwfic(gwf, strt=0)
+npf = flopy.mf6.ModflowGwfnpf(gwf, k=1.0)
+chd = flopy.mf6.ModflowGwfchd(gwf, stress_period_data=[[(0, 0, 0), 1.],
+                                                       [(0, 0, 9), 0.]])
+head_file = name + '.hds'
+oc = flopy.mf6.ModflowGwfoc(gwf,
+                            head_filerecord=head_file,
+                            saverecord=[('HEAD', 'LAST')],
+                            printrecord=[('HEAD', 'LAST')])
+
+# save to disk
+sim.write_simulation(silent=True)
+
+# run the model
+sim.run_simulation(silent=True)
+
+# plot the results
+serial_head = gwf.output.head().get_data()
+pmv = flopy.plot.PlotMapView(gwf)
+_ = pmv.plot_array(serial_head)
 ```
-mpiexec -np 8 mf6 -p
+Output:
+
+![](serial.png)
+
+
+Next the model is split into two independent models connected with a 
+GWF-GWF exchange. The node mapping file is stored to be used for
+reconstructing the head arrays.
+
+```python
+# split the model in two and write to disk
+splitter = flopy.mf6.utils.Mf6Splitter(sim)
+mask = 5*[0] + 5*[1]
+par_sim = splitter.split_model(mask)
+par_sim.set_sim_path("split_strip")
+par_sim.write_simulation(silent=True)
+
+# save the node mapping for merging the data after the simulation
+splitter.save_node_mapping("node_mapping.json")
+```
+Run the simulation in parallel and recombine the heads:
+
+```python
+# run the split model in parallel on two cores
+par_sim.run_simulation(processors=2, silent=True)
+
+# recombine heads from models
+gwfs = [par_sim.get_model(n) for n in par_sim.model_names]
+model_heads = dict((i, m.output.head().get_data()) for i,m in enumerate(gwfs))
+reconstructed_head = splitter.reconstruct_array(model_heads)
+
+# plot the results and the difference
+serial_head = gwf.output.head().get_data()
+pmv = flopy.plot.PlotMapView(gwf)
+_ = pmv.plot_array(reconstructed_head)
+```
+Output:
+
+![](parallel.png)
+
+The plots look identical, to check the maximum difference between the two
+simulation runs:
+
+```python
+# calculate the maximum difference between parallel and serial
+diff_max = np.amax(abs(reconstructed_head - serial_head))
+print(f"Maximum absolute head difference with serial: {diff_max}")
+```
+Output:
+```
+Maximum absolute head difference with serial: 2.220446049250313e-16
 ```
 
-## Postprocessing results
+## Running parallel MODFLOW from the command line
+
+The example above used the FloPy API to run the simulation in parallel on
+2 CPU cores. Alternatively, the Extended MODFLOW executable is called directly
+from the command line using the MPI launcher:
+
+```
+mpiexec -np 2 mf6 -p
+```
+Just as for the standard executable, this command should be issued in the
+working directory of the model, i.e., where the file `mfsim.nam` is located.
+
 
 # Other Resources
 ## Courses
