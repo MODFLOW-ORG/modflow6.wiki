@@ -7,7 +7,10 @@ This guide describes how to run the extended version of MODFLOW 6 to utilize the
 The extended edition is a true extension in that it provides these extra features and still contains all functionality available in the standard executable. Any simulation input configuration that is valid for standard MODFLOW 6 is compatible with this extended version. Reversely, any simulation set up to be run in parallel, can be run with the standard executable.
 
 # Installation
-The parallel run mode is available as part of a separate executable that extends the serial program. It can be downloaded or built from sources depending on the target OS and the available software environment. There are two major external dependencies to the program that need to be available on the system: the MPI library for communication between the processes and the PETSc library (https://petsc.org/release/) for the parallel iterative solution.
+The extended edition is a separate executable that, together with 3rd-party dependencies, is used in place of the standard MODFLOW executable. It can be either downloaded or built from sources, depending on the target OS and the available software environment. There are three major external dependencies to the program that need to be available on the system: 
+* MPI library for communication between the processes
+* PETSc library (https://petsc.org/release/) for the parallel iterative solution
+* NetCDF library for array-oriented scientific data, including the NetCDF Fortran API
 
 ## Windows
 A distribution for Windows (`win64ext.zip`) is made available as part of the nightly build. It can be downloaded from [this page](https://github.com/MODFLOW-USGS/modflow6-nightly-build/releases). Alternatively, if your system administrator allows it, you can install WSL on your Windows machine and follow the instructions for Linux below.
@@ -23,9 +26,9 @@ git clone https://github.com/MODFLOW-USGS/modflow6.git
 ```
 
 ### Installing the `mf6xtd` Conda Environment
-Next, you will create a conda environment, called `mf6xtd`. This `mf6xtd` environment will have all of the software needed to compile serial and extended versions of MODFLOW 6, and the Python packages needed to pre- and post-process MODFLOW models.
+Next, you will create a conda environment, called `mf6xtd`. This `mf6xtd` environment will have all of the software needed to compile serial and extended versions of MODFLOW 6. Here it is assumed that you have `conda` installed on your system, but the instruction for alternatives such as `micromamba` or `miniconda ` are equivalent.
 
-Create a an environment file that has the following contents and call it `mf6xtd_environment.yml`
+Create an environment file that has the following contents and call it, e.g., `mf6xtd_environment.yml`
 
 ```
 name: mf6xtd
@@ -73,9 +76,9 @@ If everything is working properly, then the last command should show that the te
 ### Custom installations
 The installation from sources in described in more detail in the [PARALLEL.md](https://github.com/MODFLOW-USGS/modflow6/blob/develop/PARALLEL.md) file.
 
-# Getting started
+# Getting started with Parallel MODFLOW
 
-## Preparing a model
+## Setting up the model
 
 ## Running the program
 
@@ -83,20 +86,23 @@ The following command runs MODFLOW in parallel on 8 cores
 ```
 mpiexec -np 8 mf6 -p
 ```
+
 ## Postprocessing results
 
 # Other Resources
-## Courses on parallel MODFLOW
-There have been three classes on parallel MODFLOW to date. The presentation material and the exercises are a good starting point for running simulations with MODFLOW in parallel.
+## Courses
+Recent classes on MODFLOW 6 have included many of the new features that come with the extended edition of the software. The presentation material and the exercises are a good starting point for learning how to include the advanced functionality of the extended edition into your simulations.
 
-* May '24: [2-Day MODFLOW 6 and FloPy class at the 2024 MODFLOW and More Conference in Princeton, NJ](https://github.com/langevin-usgs/modflow-training-princeton2024)
+* Sep '24:  [5-day class Advanced Modeling of Groundwater Flow (GW3099) in Boise, ID](https://github.com/jdhughes-usgs/GW3099-2024) - **NetCDF, Parallel**
 
-* Nov '23: [1-Day parallel MODFLOW 6 class in Delft, Netherlands](https://github.com/mjr-deltares/parallel-modflow-dsd23)
+* May '24: [2-Day MODFLOW 6 and FloPy class at the 2024 MODFLOW and More Conference in Princeton, NJ](https://github.com/langevin-usgs/modflow-training-princeton2024) - **NetCDF, Parallel**
 
-* Jul '23: [2-Day parallel MODFLOW 6 class in Lakewood, CO](https://github.com/jdhughes-usgs/parallel-modflow6-class)
+* Nov '23: [1-Day parallel MODFLOW 6 class in Delft, Netherlands](https://github.com/mjr-deltares/parallel-modflow-dsd23) - **Parallel**
+
+* Jul '23: [2-Day parallel MODFLOW 6 class in Lakewood, CO](https://github.com/jdhughes-usgs/parallel-modflow6-class) - **Parallel**
 
 ## Autotests
-Basic examples scripted in FloPy, mostly consisting of synthetic models, are part of the autotest suite of MODFLOW 6 and can be a useful reference. The parallel test cases follow the file pattern `test_par_*.py` and can be found in the folder [autotest](https://github.com/MODFLOW-USGS/modflow6/tree/develop/autotest)
+Basic examples scripted in FloPy, mostly consisting of synthetic models, are part of the autotest suite of MODFLOW 6 and can be a useful reference. The parallel test cases follow the file pattern `test_par_*.py`, the NetCDF test cases `test_netcdf_*.py`, both can be found in the folder [autotest](https://github.com/MODFLOW-USGS/modflow6/tree/develop/autotest)
 
 
 # Limitations and Known issues
