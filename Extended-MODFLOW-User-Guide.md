@@ -1,5 +1,5 @@
 # Introduction
-This guide describes how to run the extended version of MODFLOW 6 to utilize the advanced capabilities that have become available:
+This guide describes how to obtain and run the extended version of MODFLOW 6 to utilize the advanced capabilities that have become available:
 
 * Parallel Computing
 * NetCDF4 I/O
