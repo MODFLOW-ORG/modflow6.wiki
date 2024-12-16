@@ -195,7 +195,7 @@ Recent classes on MODFLOW 6 have included many of the new features that come wit
 
 * Nov 2024: [1-day advanced MODFLOW 6 class in Delft, Netherlands](https://github.com/jdhughes-usgs/modflow-dsd24) - **NetCDF, Parallel GWF and GWT** 
 
-* Sep 2024:  [5-day class Advanced Modeling of Groundwater Flow (GW3099) in Boise, ID](https://github.com/jdhughes-usgs/GW3099-2024) - **NetCDF, Parallel**
+* Sep 2024:  [5-day class Advanced Modeling of Groundwater Flow (GW3099) in Boise, ID](https://github.com/jdhughes-usgs/GW3099-2024) - **NetCDF, Parallel GWF**
 
 * May 2024: [2-Day MODFLOW 6 and FloPy class at the 2024 MODFLOW and More Conference in Princeton, NJ](https://github.com/langevin-usgs/modflow-training-princeton2024) - **NetCDF, Parallel GWF**
 
