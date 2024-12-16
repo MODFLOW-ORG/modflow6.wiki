@@ -193,13 +193,15 @@ working directory of the model, i.e., where the file `mfsim.nam` is located.
 ## Courses
 Recent classes on MODFLOW 6 have included many of the new features that come with the extended edition of the software. The presentation material and the exercises are a good starting point for learning how to include the advanced functionality of the extended edition into your simulations.
 
-* Sep '24:  [5-day class Advanced Modeling of Groundwater Flow (GW3099) in Boise, ID](https://github.com/jdhughes-usgs/GW3099-2024) - **NetCDF, Parallel**
+* Nov 2024: [1-day advanced MODFLOW 6 class in Delft, Netherlands](https://github.com/jdhughes-usgs/modflow-dsd24) - **NetCDF, Parallel GWF and GWT** 
 
-* May '24: [2-Day MODFLOW 6 and FloPy class at the 2024 MODFLOW and More Conference in Princeton, NJ](https://github.com/langevin-usgs/modflow-training-princeton2024) - **NetCDF, Parallel**
+* Sep 2024:  [5-day class Advanced Modeling of Groundwater Flow (GW3099) in Boise, ID](https://github.com/jdhughes-usgs/GW3099-2024) - **NetCDF, Parallel**
 
-* Nov '23: [1-Day parallel MODFLOW 6 class in Delft, Netherlands](https://github.com/mjr-deltares/parallel-modflow-dsd23) - **Parallel**
+* May 2024: [2-Day MODFLOW 6 and FloPy class at the 2024 MODFLOW and More Conference in Princeton, NJ](https://github.com/langevin-usgs/modflow-training-princeton2024) - **NetCDF, Parallel GWF**
 
-* Jul '23: [2-Day parallel MODFLOW 6 class in Lakewood, CO](https://github.com/jdhughes-usgs/parallel-modflow6-class) - **Parallel**
+* Nov 2023: [1-Day parallel MODFLOW 6 class in Delft, Netherlands](https://github.com/mjr-deltares/parallel-modflow-dsd23) - **Parallel GWF**
+
+* Jul 2023: [2-Day parallel MODFLOW 6 class in Lakewood, CO](https://github.com/jdhughes-usgs/parallel-modflow6-class) - **Parallel GWF**
 
 ## Autotests
 Basic examples scripted in FloPy, mostly consisting of synthetic models, are part of the autotest suite of MODFLOW 6 and can be a useful reference. The parallel test cases follow the file pattern `test_par_*.py`, the NetCDF test cases `test_netcdf_*.py`, both can be found in the folder [autotest](https://github.com/MODFLOW-USGS/modflow6/tree/develop/autotest)
