@@ -188,6 +188,52 @@ mpiexec -np 2 mf6 -p
 Just as for the standard executable, this command should be issued in the
 working directory of the model, i.e., where the file `mfsim.nam` is located.
 
+## Update the parallel model to write NetCDF outputs
+The split model name files can be updated to activate the creation of NetCDF
+outputs. Here we set one model to create a mesh output (UGRID) and the other
+a structured output, simply to illustrate these as distinct output types.
+
+```python
+# update GWF model strip_0 to write mesh NetCDF output
+par_sim.gwf[0].name_file.nc_mesh2d_filerecord = "strip_0.nc"
+
+# update GWF model strip_1 to write structured NetCDF output
+par_sim.gwf[1].name_file.nc_structured_filerecord = "strip_1.nc"
+
+# write and run the simulation
+par_sim.write_simulation(silent=True)
+par_sim.run_simulation(processors=2, silent=True)
+```
+
+Running the simulation creates 2 model NetCDF outputs,
+`strip_0.nc` and `strip_1.nc`.
+
+Open the mesh NetCDF dataset with the xugrid library and
+access the layered (layer 1) head variable data:
+
+```python
+import os
+import xugrid as xu
+mesh_nc_fpth = os.path.join("split_strip", "strip_0.nc")
+mesh_ds = xu.open_dataset(mesh_nc_fpth)
+mesh_xds = mesh_ds.ugrid.to_dataset()
+```
+
+Open the structured NetCDF dataset with the xarray library
+and access the fully gridded head variable data:
+
+```python
+import xarray as xa
+struct_nc_fpth = os.path.join("split_strip", "strip_1.nc")
+struct_xds = xa.open_dataset(struct_nc_fpth)
+```
+
+Combine heads from single layer and row and compare to reconstructed heads:
+
+```python
+col_heads = np.concatenate((mesh_xds["head_l1"][0].data, struct_xds["head"][0].data[0][0]))
+assert np.allclose(reconstructed_head[0][0], col_heads) # True
+```
 
 # Other Resources
 ## Courses
@@ -221,6 +267,16 @@ Parallel MODFLOW has been designed as a generic component that is targeted to be
 * ...
 
 ## NetCDF4 I/O
+NetCDF is an active development effort in MODFLOW 6 and is currently supported for GWF, GWT and GWE models. Report any issues if found and requests for enhancements will be considered.
+
+### Limitations
+* FloPy is not currently able to create MODFLOW 6 input files that support griddata variable NetCDF reads. Refer to the MODLFLOW 6 Description of Input and Output (mf6io.pdf) for information related to updating FloPy generated input files to support your NetCDF use case. Work is underway to bring FloPy into full alignment with MODFLOW 6 NetCDF I/O capabilities.
+* NetCDF outputs of input griddata arrays are limited to package types supported by the Input Data Processor (IDP). See the Description of Input and Output (mf6io.pdf) for additional details.
+* MODFLOW 6 NetCDF outputs are intended to optionally support visualization in some post-processing desktop tools. Some testing has been done in QGIS, Panoply and ArcGIS. Other tools may not be supported.
 * ...
+
+### Known Issues
+* ...
+
 # Common errors and FAQs
 ...
