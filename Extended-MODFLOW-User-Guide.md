@@ -190,9 +190,9 @@ working directory of the model, i.e., where the file `mfsim.nam` is located.
 
 # Getting started with NetCDF
 The extended build of MODFLOW 6 can optionally create model NetCDF output files.
-MODFLOW 6 supports two types of NetCDF outputs, referred to here as "structured"
-and "mesh". MODFLOW 6 NetCDF outputs by default contain model dependent variable
-timeseries data, e.g. head.
+MODFLOW 6 supports two types of NetCDF outputs, "structured" and "mesh".
+MODFLOW 6 NetCDF outputs by default contain model dependent variable timeseries
+data, e.g. head.
 
 MODFLOW 6 mesh outputs comply with [UGRID 1.0](https://ugrid-conventions.github.io/ugrid-conventions/) conventions and are based on the
 UGRID 3D layered mesh topology. A UGRID based NetCDF file explicitly describes
@@ -228,7 +228,7 @@ par_sim.run_simulation(processors=2, silent=True)
 ```
 
 Open the mesh NetCDF dataset with the xugrid library and
-access the layered (layer 1) head variable data:
+convert to an xarray layered dataset:
 
 ```python
 import os
@@ -239,7 +239,7 @@ mesh_xds = mesh_ds.ugrid.to_dataset()
 ```
 
 Open the structured NetCDF dataset with the xarray library
-and access the fully gridded head variable data:
+to access the fully gridded dataset directly:
 
 ```python
 import xarray as xa
@@ -247,11 +247,12 @@ struct_nc_fpth = os.path.join("split_strip", "strip_1.nc")
 struct_xds = xa.open_dataset(struct_nc_fpth)
 ```
 
-Combine heads from single layer and row and compare to reconstructed heads:
+Combine heads from single layer and row and compare to
+reconstructed heads:
 
 ```python
-col_heads = np.concatenate((mesh_xds["head_l1"][0].data, struct_xds["head"][0].data[0][0]))
-assert np.allclose(reconstructed_head[0][0], col_heads) # True
+column_heads = np.concatenate((mesh_xds["head_l1"][0].data, struct_xds["head"][0].data[0][0]))
+assert np.allclose(reconstructed_head[0][0], column_heads) # Arrays are equivalent within tolerance
 ```
 
 # Other Resources
@@ -286,7 +287,7 @@ Parallel MODFLOW has been designed as a generic component that is targeted to be
 * ...
 
 ## NetCDF4 I/O
-NetCDF is an active development effort in MODFLOW 6 and is currently supported for Dis and Disv based GWF, GWT and GWE models. Report any issues if found and requests for enhancements will be considered.
+NetCDF is an active development effort in MODFLOW 6 and is currently supported for DIS and DISV based GWF, GWT and GWE models. Report any issues if found and requests for enhancements will be considered.
 
 ### Limitations
 * FloPy is not currently able to create MODFLOW 6 input files that support griddata variable NetCDF reads. Refer to the MODLFLOW 6 Description of Input and Output (mf6io.pdf) for information related to updating FloPy generated input files to support your NetCDF use case. Work is underway to bring FloPy into full alignment with MODFLOW 6 NetCDF I/O capabilities.
