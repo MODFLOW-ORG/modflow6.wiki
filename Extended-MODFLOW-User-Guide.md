@@ -75,8 +75,8 @@ If everything is working properly, then the last command should show that the
 tests completed ok and without errors.
 
 ### Custom installations
-The installation from sources in described in more detail in the 
-[PARALLEL.md](https://github.com/MODFLOW-USGS/modflow6/blob/develop/PARALLEL.md) file.
+Installation from sources is described in more detail on the 
+[ReadTheDocs site](https://modflow6.readthedocs.io/en/stable/_dev/EXTENDED.html).
 
 # Getting started with Parallel MODFLOW
 This section contains a full workflow example for using Parallel MODFLOW. 
