@@ -43,7 +43,7 @@ dependencies:
   - netcdf-fortran
   - gcc
   - gfortran
-  - petsc
+  - petsc=3.22
   - meson>=1.1.0
   - ninja
 ```
