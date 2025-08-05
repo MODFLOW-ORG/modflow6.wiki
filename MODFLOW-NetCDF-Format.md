@@ -2,9 +2,9 @@
 This guide describes the supported formats of MODFLOW 6 NetCDF files. As NetCDF support in MODFLOW 6 is an ongoing development effort, aspects of these formats related specifically to MODFLOW 6 (naming conventions, internal attributes, etc.) are subject to change.
 
 # Overview
-MODFLOW 6 can read and write version 4 (NetCDF-4) NetCDF files. Two different formats are supported for each (input and output) file type: a structured format and a `UGRID` based unstructured `LAYERED MESH` format. Each format aims to be cf-conventions complient.
+Extended MODFLOW 6 can read and write version 4 (NetCDF-4) NetCDF files. Two different formats are supported for each (input and output) file type: a structured format and a `UGRID` based unstructured `LAYERED MESH` format. Each format aims to be cf-conventions complient.
 
-All MODFLOW 6 NetCDF files correspond to a model. Output files typically contain arrays for the model dependent variable. Input files can contain package arrays that are supported as inputs from NetCDF files. These variables are indicated with red highlighting in the `MODFLOW 6 Input and Output guide` (`mf6io.pdf`). Currently, supported inputs include `GRIDDATA` block arrays and `PERIOD` block arrays for `READASARRAYS` and `READARRAYGRID` based packages.
+All MODFLOW 6 NetCDF files correspond to a model. Output files typically contain arrays for the model dependent variable. Input files can contain package arrays that are supported as inputs from NetCDF files. These variables are indicated with red highlighting in `MODFLOW 6 - Description of Input and Output` (`mf6io.pdf`). Currently, supported inputs include `GRIDDATA` block arrays and `PERIOD` block arrays for `READASARRAYS` and `READARRAYGRID` based packages.
 
 ## Structured format
 MODFLOW 6 structured NetCDF files support `GWF`, `GWT` and `GWE` `DIS` based simulations. These files minimally define the `x`, `y`, `z`, and `time` dimensions for data variables. The `time` dimension corresponds to the total number of simulation steps. `x`, `y`, and `z` correspond to `ncol`, `nrow`, and `nlay` of the model discretization. `GRIDDATA` arrays are dimensioned (`z`, `y`, `x`), while `PERIOD` arrays are dimensioned (`time`, `z`, `y`, `x`).   
@@ -14,28 +14,28 @@ MODFLOW 6 `UGRID Layered Mesh` NetCDF files support `GWF`, `GWT` and `GWE` `DIS`
 
 `UGRID layered mesh` files minimally define the dimensions `time`, `nmesh_node`, `nmesh_face`, `max_nmesh_face_nodes`, `x` and `y`. The `time` dimension corresponds to the total number of simulation steps. `nmesh_node` and `nmesh_face` correspond to number of grid vertices and `ncpl`, respectively. `max_nmesh_face_nodes` coorespondes to the maximum number of vertices in a cell, 4 when `modflow_grid` is `STRUCTURED`. `x` and `y` are defined for input data that is associated with the row or column dimensions of a layer, for example `DELC` and `DELR`. `GRIDDATA` arrays are dimensioned (`nmesh_face`), while `PERIOD` arrays are dimensioned (`time`, `nmesh_face`). 
 
-# MODFLOW 6 NetCDF input file attributes
+## MODFLOW 6 NetCDF input file attributes
 MODFLOW 6 NetCDF input files must define MODFLOW 6 specific attributes to be processed correctly. These attributes are defined at both the file (dataset) and variable scope and vary according to the file format.
 
 There are no specific requirements related to variable naming other than from the conventions themselves. A consequence is that MODFLOW 6 NetCDF input files can contain any data not intended for MODFLOW 6.
 
-## MODFLOW 6 structured NetCDF input attributes
+### MODFLOW 6 structured NetCDF input attributes
 Two file scoped attributes are required for structured NetCDF inputs: `modflow_grid` and `modflow_model`. `modflow_grid` describes the MODFLOW 6 discretization type and `modflow_model` describes the model type and name. For structured inputs, `modflow_grid` should always be set to `STRUCTURED`.  The `modflow_model` attribute should be set to `MODFLOW model type: model name`, for example: `GWF6: GWF-VSC01-BND`
 
 Data variables intended to be read as MODFLOW 6 package input must be annotated correctly with MODFLOW 6 input attributes. Variables without the expected annotation will be ignored. The `modflow_input` attribute is always required while the `modflow_iaux` attribute is required for auxiliary variables. Use of these attributes are described in more detail below. 
 
-## MODFLOW 6 UGRID layered mesh input attributes
+### MODFLOW 6 UGRID layered mesh input attributes
 File scoped attributes `modflow_grid` and `modflow_model` are required as described for the structured input. `DIS` based simulation input should set `modflow_grid` to `STRUCTURED`, while `DISV` based simulation input should set `modflow_grid` to `VERTEX`. An additional `mesh` attribute is required for `UGRID` based NetCDF input files. `UGRID Layered Mesh` files should set this attribute to `LAYERED`.
 
 Data variables intended to be read as MODFLOW 6 package input must be annotated correctly with MODFLOW 6 input attributes. Variables without the expected annotation will be ignored. The `modflow_input` attribute is always required while the `modflow_iaux` attribute is required for auxiliary variables. Use of these attributes are described in more detail below. In addition, `UGRID layered mesh` input parameters must define the `layer` attribute and set it to the interger value of the layer that the data is assoicated with.
 
-## MODFLOW 6 `modflow_input` and `modflow_iaux` variable attributes
+### MODFLOW 6 `modflow_input` and `modflow_iaux` variable attributes
 The `modflow_input` variable scoped attribute is always required and corresponds to the variable model, package and input tag name. The model name should match the name in the `modflow_model` file scoped attribute. This name should also match a model name in the `mfsim.nam` models block. The package name is the MODFLOW 6 package name. For base packages this is the package type, e.g. `NPF` or `DISV`. For stress packages this is the package name in the model name file packages block, or the FloPy generated name when the packages block does not define a name.
 
 The `modflow_iaux` variable is an additional attribute required only for auxiliary array variables. MODFLOW 6 auxiliary variables are configured with the `AUXILIARY` keyword in supported options blocks. This keyword is associated with a list of auxiliary names, for example `TEMPERATURE` followed by `SALINITY`. `modflow_iaux` should be set to the position in the auxiliary list for each input aux array. Here, any input data associated with the `TEMPERATURE` auxiliary should set `modflow_iaux` to 1 while any `SALINITY` array should set `modflow_iaux` to 2.
 
-# EXAMPLES
-Here are ascii dumps using the `ncdump` netcdf command line utility. The dumps represent netcdf binary file dataset headers. Dataset dimensions are listed at the top followed by a section of variables. Each shows it's dimensions and attributes, including MODFLOW 6 specific attributes.  Dataset scope variables are in the last section of the dump. 
+## EXAMPLES
+Here are ascii dumps using the `ncdump` netcdf command line utility. The dumps represent netcdf binary file dataset headers. Dataset dimensions are listed in the top section followed by a section of variables. Each variable definition shows it's dimensions and attributes, including MODFLOW 6 specific attributes.  Dataset scoped attributes are in the last section of the dump.
 
 As the dump from the following model netcdf input file has twenty layers, the number of variables in a URID based represention of the same input data would be more than 20 times higher, which would include grid variables. The size of the files would be more comparable, however, as the amount of user input data would be the same.
 
