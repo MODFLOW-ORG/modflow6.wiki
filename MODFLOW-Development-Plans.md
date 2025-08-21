@@ -15,6 +15,7 @@
 * Surface Water Flow Model
 * Richard's equation
 * Linear Network Flow Model
+* Process-Based Stream Temperature Model
 
 ## Requested Features
 * XT3D by connection
