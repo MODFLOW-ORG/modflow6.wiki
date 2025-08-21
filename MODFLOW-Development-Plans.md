@@ -2,20 +2,24 @@
 
 ## MODFLOW 6.6.0
 * NetCDF input and output
-* Surface Water Flow (SWF) Model
+
+## MODFLOW 6.7.0
+* uTVD: Improve TVD for unstructured and structured grids
+
+## MODFLOW 6.8.0
+* Channel Flow Model
+* Overland Flow Model
+* Richard's Flow formulation for Node-Property Flow (NPF) Package
+* Process-Based Stream Temperature Model
 
 ## Miscellaneous Ongoing Efforts
 * Creating packages from memory
-* Conductance recalculation as needed
+* Conductance recalculation as needed for API
 * Condense advanced package functionality into parent class
-* Agricultural Demand (AG) Package using API
 
 ## Requested New Model Types
 * Watershed Model
-* Surface Water Flow Model
-* Richard's equation
 * Linear Network Flow Model
-* Process-Based Stream Temperature Model
 
 ## Requested Features
 * XT3D by connection
