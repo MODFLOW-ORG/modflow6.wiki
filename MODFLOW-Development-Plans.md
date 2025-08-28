@@ -5,6 +5,7 @@
 
 ## MODFLOW 6.7.0
 * uTVD: Improve TVD for unstructured and structured grids
+* Add MVE/MVT support for parallel runs
 
 ## MODFLOW 6.8.0
 * Channel Flow Model
