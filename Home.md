@@ -5,3 +5,4 @@
 * [MODFLOW NetCDF Format](https://github.com/MODFLOW-USGS/modflow6/wiki/MODFLOW-NetCDF-Format)
 * [Short Courses](https://github.com/MODFLOW-USGS/modflow6/wiki/Short-Courses)
 * [Planning Meetings](https://github.com/MODFLOW-USGS/modflow6/wiki/Planning-Meetings)
+* [Developer Notes](https://github.com/MODFLOW-USGS/modflow6/wiki/Developer-Notes)
