@@ -34,4 +34,5 @@
 * Steady state option for solute transport [#799](https://github.com/MODFLOW-USGS/modflow6/issues/799)
 * Alternative input format for MAW, SFR, LAK, UZF [#548](https://github.com/MODFLOW-USGS/modflow6/issues/548)
 * Support multiple `OPEN/CLOSE` statements within a `PERIODDATA` input block [#2026](https://github.com/MODFLOW-USGS/modflow6/discussions/2026)
+* Support for models with GWT-GWT exchanges for (parallel) runs where GWF flow are read from file [#2490](https://github.com/MODFLOW-ORG/modflow6/issues/2490)
 
