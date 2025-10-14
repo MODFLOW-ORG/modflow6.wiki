@@ -2,7 +2,7 @@
 This guide describes the supported formats of MODFLOW 6 NetCDF files. As NetCDF support in MODFLOW 6 is an ongoing development effort, aspects of these formats related specifically to MODFLOW 6 (naming conventions, internal attributes, etc.) are subject to change.
 
 # Overview
-Extended MODFLOW 6 can read and write version 4 (NetCDF-4) NetCDF files. Two different formats are supported for each (input and output) file type: a structured format and a `UGRID` based unstructured `LAYERED MESH` format. Each format aims to be cf-conventions complient.
+Extended MODFLOW 6 can read and write version 4 (NetCDF-4) NetCDF files. Two different formats are supported for each (input and output) file type: a structured format and a `UGRID` based unstructured `LAYERED MESH` format. Each format aims to be cf-conventions compliant.
 
 All MODFLOW 6 NetCDF files correspond to a model. Output files typically contain arrays for the model dependent variable. Input files can contain package arrays that are supported as inputs from NetCDF files. These variables are indicated with red highlighting in `MODFLOW 6 - Description of Input and Output` (`mf6io.pdf`). Currently, supported inputs include `GRIDDATA` block arrays and `PERIOD` block arrays for `READASARRAYS` and `READARRAYGRID` based packages.
 
