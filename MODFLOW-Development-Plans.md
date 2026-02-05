@@ -1,11 +1,10 @@
 # Tentative MODFLOW 6 Development Plans
 
-## MODFLOW 6.6.0
-* NetCDF input and output
-
 ## MODFLOW 6.7.0
 * uTVD: Improve TVD for unstructured and structured grids
-* Add MVE/MVT support for parallel runs
+
+## MODFLOW 6.7.x
+* Add transport (MVE and MVT) support for parallel runs.  Keep in mind MVR is currently available for parallel, e.g., streamflow in SFR can move from one model to its neighbor.
 
 ## MODFLOW 6.8.0
 * Channel Flow Model
