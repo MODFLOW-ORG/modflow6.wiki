@@ -6,6 +6,17 @@ Extended MODFLOW 6 can read and write version 4 (NetCDF-4) NetCDF files. Two dif
 
 All MODFLOW 6 NetCDF files correspond to a model. Output files contain arrays for the model dependent variable. Input files can contain package arrays that are supported as inputs from NetCDF files. These variables are indicated with red highlighting in `MODFLOW 6 - Description of Input and Output` (`mf6io.pdf`). Currently, supported inputs include `GRIDDATA` block arrays and `PERIOD` block arrays for `READASARRAYS` and `READARRAYGRID` based packages.
 
+## Working with MODFLOW 6 NetCDF files from Python
+[FloPy 4](https://github.com/modflowpy/pyphoenix-project) is the next major version of FloPy, currently under active development. Unlike the existing FloPy `export_netcdf()` utility — which produces a separate legacy format not compatible with MODFLOW 6 native NetCDF I/O — FloPy 4 is designed from the ground up to create and consume MODFLOW 6 native NetCDF files. It is the recommended Python interface for working with the format described in this document.
+
+**Creating input files.** `flopy4.mf6.netcdf.NetCDFModel.from_model()` serializes a model's package arrays to a correctly-annotated NetCDF file. Passing `mesh="layered"` produces a UGRID Layered Mesh file; omitting it (or passing grid coordinates only) produces a structured file. `flopy4.mf6.write_context.WriteContext(use_netcdf=True)` then directs `sim.write()` to reference the NetCDF file rather than writing individual text-format array files.
+
+**Reading output files.** After running extended MODFLOW 6 (see below), FloPy 4 can open the NetCDF output file directly. For `DISV`/UGRID output, `gwf.output.head` returns an `xugrid`-backed `UgridDataArray` that carries full mesh geometry, making it straightforward to plot or export to QGIS as a Mesh Layer.
+
+**Extended MODFLOW 6 requirement.** NetCDF I/O requires the extended MODFLOW 6 build. FloPy 4 examples gate execution of NetCDF based simulations for this reason, which require NetCDF libraries compiled into the binary.
+
+Practical examples covering `DIS`-based structured grids, `DIS`-based UGRID layered mesh grids, and `DISV`-based vertex grids are available in the FloPy 4 repository: `twri.py`, `frenchman-flat.py`, and `circle.py`.
+
 ## Structured format
 MODFLOW 6 structured NetCDF files support `GWF`, `GWT` and `GWE` `DIS` based simulations. These files minimally define the `x`, `y`, `z`, and `time` dimensions for data variables. `x`, `y`, and `z` correspond to `ncol`, `nrow`, and `nlay` of the model discretization. `GRIDDATA` arrays are dimensioned (`z`, `y`, `x`) and have no `time` dimension. `PERIOD` arrays are dimensioned (`time`, `z`, `y`, `x`), where the `time` dimension size equals `NPER`, the number of stress periods. Output files use a `time` dimension equal to the total number of simulation steps (the sum of `NSTP` across all stress periods).
 
