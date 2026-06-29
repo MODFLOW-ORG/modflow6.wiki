@@ -22,3 +22,12 @@
 * February 24, 2026
   * Fienen, Langevin, Morway, Provost, Russcher
   * Began discussing training that will be provided collaboratively by the USGS and the private sector
+
+* June 15, 2026
+  * Fienen, Hughes, Langevin, Morway, Provost, Russcher
+  * follow up from the Groundwater Modeling and More Conference
+
+* June 26, 2026
+  * Fienen, Hughes, Langevin, Morway, Russcher
+  * Working toward a future training plan
+  * Discussion of next release (6.8.0) timing and feature/bugfix issues. 
