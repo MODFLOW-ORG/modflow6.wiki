@@ -31,3 +31,9 @@
   * Fienen, Hughes, Langevin, Morway, Russcher
   * Working toward a future training plan
   * Discussion of next release (6.8.0) timing and feature/bugfix issues. 
+
+* July 6, 2026
+  * Fienen, Provost, Langevin, Morway
+  * Progress toward training plan
+
+
