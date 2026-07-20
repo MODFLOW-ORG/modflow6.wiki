@@ -7,6 +7,10 @@
   
   - Advisor to the Committee: Michael Fienen, U.S. Geological Survey
 
+  - July 20, 2026
+    - Fienen, Hughes, Langevin, Morway, Provost, Russcher
+    - 6.8.0 release short delay
+
   - July 13, 2026
     - Fienen, Langevin, Morway, Provost, Russcher
     - 6.8.0 release candidate - awaiting final handling of particle issues at edge of cell in PRT
