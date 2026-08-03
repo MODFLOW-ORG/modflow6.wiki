@@ -7,6 +7,12 @@
   
   - Advisor to the Committee: Michael Fienen, U.S. Geological Survey
 
+  - August 3, 2026
+    - Fienen, Hughes, Langevin, Morway, Provost, Russcher
+    - Moving PEST++ to the DOI-USGS Github organization
+    - 6.8.0 PRT issues resolved but not fully implemented so release forthcoming
+    - Explored consistency in storage formulation with bucket model and Richards
+    
   - July 20, 2026
     - Fienen, Hughes, Langevin, Morway, Provost, Russcher
     - 6.8.0 release short delay
