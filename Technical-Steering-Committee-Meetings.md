@@ -11,6 +11,7 @@
     - Fienen, Hughes, Langevin, Morway, Provost
     - Discussion of storage and stranded solute in the GWT context related to issue #2921
     - Talking about bringing more of the mf6io PDF into the readthedocs online context
+    - Release 6.8.0 in USGS review
 
   - August 3, 2026
     - Fienen, Hughes, Langevin, Morway, Provost, Russcher
