@@ -7,6 +7,11 @@
   
   - Advisor to the Committee: Michael Fienen, U.S. Geological Survey
 
+  - August 24, 2026
+    - Fienen, Hughes, Langevin, Morway, Provost
+    - Discussion of storage and stranded solute in the GWT context related to issue #2921
+    - Talking about bringing more of the mf6io PDF into the readthedocs online context
+
   - August 3, 2026
     - Fienen, Hughes, Langevin, Morway, Provost, Russcher
     - Moving PEST++ to the DOI-USGS Github organization
