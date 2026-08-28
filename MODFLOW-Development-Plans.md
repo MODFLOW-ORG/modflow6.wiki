@@ -1,9 +1,6 @@
 # Tentative MODFLOW 6 Development Plans
 
-## MODFLOW 6.7.x
-* Add transport (MVE and MVT) support for parallel runs.  Keep in mind MVR is currently available for parallel, e.g., streamflow in SFR can move from one model to its neighbor.
-
-## MODFLOW 6.8.0
+## MODFLOW 6.9.0
 * Channel Flow Model
 * Overland Flow Model
 * Richard's Flow formulation for Node-Property Flow (NPF) Package
