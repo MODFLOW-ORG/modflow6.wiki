@@ -7,6 +7,12 @@
   
   - Advisor to the Committee: Michael Fienen, U.S. Geological Survey
 
+  - August 31, 2026
+      - Provost, Langevin, Morway
+      - Quick summary of v6.8.0 release status. Ping BAO regarding final review steps
+      - Alden to review an ATS PR (#2952)
+      - Interest in looking into buoyancy and XT3D
+
   - August 24, 2026
     - Fienen, Hughes, Langevin, Morway, Provost
     - Discussion of storage and stranded solute in the GWT context related to issue #2921
