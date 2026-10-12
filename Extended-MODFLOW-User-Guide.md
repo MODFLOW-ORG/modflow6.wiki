@@ -202,7 +202,10 @@ GWE model.
 
 MODFLOW 6 structured NetCDF outputs define x and y geometric coordinate variables
 and are based on the [CF Metadata Conventions](https://cfconventions.org/). MODFLOW 6 structured outputs can be
-generated with a DIS based GWF, GWT, or GWE model.
+generated with a DIS based GWF, GWT, or GWE model. When a coordinate reference
+system is configured for the model (via the `NCF` utility package), a rotated
+grid's true real-world position is also encoded, including rotation -- see
+[MODFLOW-NetCDF-Format](MODFLOW-NetCDF-Format) for details.
 
 ## Update the parallel model to write NetCDF outputs
 The split model name files from the above example can be updated to activate
@@ -290,10 +293,9 @@ Parallel MODFLOW has been designed as a generic component that is targeted to be
 NetCDF is an active development effort in MODFLOW 6 and is currently supported for DIS and DISV based GWF, GWT and GWE models. Report any issues if found and requests for enhancements will be considered.
 
 ### Limitations
-* FloPy is not currently able to create MODFLOW 6 input files that support griddata variable NetCDF reads. Refer to the MODLFLOW 6 Description of Input and Output (mf6io.pdf) for information related to updating FloPy generated input files to support your NetCDF use case. Work is underway to bring FloPy into full alignment with MODFLOW 6 NetCDF I/O capabilities.
+* FloPy is not currently able to create MODFLOW 6 input files that support griddata variable NetCDF reads. Refer to the MODLFLOW 6 Description of Input and Output (mf6io.pdf) for information related to updating FloPy generated input files to support your NetCDF use case. FloPy 4, a new successor to FloPy still in development with no official release yet, is adding native support for generating and reading these NetCDF files directly, closing this gap.
 * NetCDF outputs of input griddata arrays are limited to package types supported by the Input Data Processor (IDP). See the Description of Input and Output (mf6io.pdf) for additional details.
 * MODFLOW 6 NetCDF outputs are intended to optionally support visualization in some post-processing desktop tools. Limited testing has been done in QGIS, Panoply and ArcGIS. Other tools may not be supported.
-* Angle of rotation is not yet taken into account in NetCDF outputs.
 * ...
 
 ### Known Issues
