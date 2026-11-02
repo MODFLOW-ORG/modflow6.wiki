@@ -7,6 +7,14 @@
   
   - Advisor to the Committee: Michael Fienen, U.S. Geological Survey
 
+  - November 2, 2026
+      - Russcher, Hughes, Langevin, Morway, Provost, Bonelli
+      - Latest release on 10/30 (6.8.2) out and live
+      - A modflowapi release will go out later today
+      - Discussion of a generalized 'compatibility checker' class for ensuring functionality like GNC and XT3D aren't both active, for example
+      - Moved 'heterogeneity correction' up the priority list
+      - Write-up of potential API functionality improvements is forthcoming and will be reviewed internally
+
   - October 26, 2026
       - Fienen, Hughes, Langevin, Morway, Provost
       - Preparing for Alden retirement and fulfilling representation needs on the TSC
