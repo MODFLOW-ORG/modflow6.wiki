@@ -4,8 +4,10 @@
 
 * 2026 Groundwater Modeling and More Short Course -- We offered a MODFLOW 6 and FloPy short course at the [2026 Groundwater Modeling and More Conference](https://igwmc.princeton.edu/groundwater-modeling-and-more/short-courses-more/#MODFLOW-6-and-FloPy). Materials from the short course are located [here](https://github.com/christianlangevin/modflow-training-princeton2026).
 
-* 2024 A one week Advanced MODFLOW Course was offered in Boise, ID from September 16-20, 2024.  Materials from the course are located [here](https://github.com/jdhughes-dev/GW3099-2024/releases/tag/class_materials)
+* 2024 A one week Advanced Modeling of Groundwater Flow (GW3099) Course was offered in Boise, ID from September 16-20, 2024.  Materials from the course are located [here](https://github.com/jdhughes-dev/GW3099-2024/releases/tag/class_materials)
 
 * 2024 MODFLOW and More Short Course -- We offered a MODFLOW 6 and FloPy short course at the [2024 MODFLOW and More Conference](https://igwmc.princeton.edu/modflow/courses-and-more/#modflow-6).  Materials from the short course are located [here](https://github.com/langevin-usgs/modflow-training-princeton2024).
 
 * 2019 MODFLOW and More Short Course -- We offered MODFLOW 6 and FloPy short courses at the 2019 MODFLOW and More Conference.  Course materials are available online for the [MODFLOW 6 short course](https://github.com/langevin-usgs/2019GoldenMF6Workshop) and the [FloPy short course](https://github.com/jdhughes-usgs/MM2019_FloPy).
+
+* 2018 A one week Advanced Modeling of Groundwater Flow (GW3099) was held in Lincoln, Nebraska October 22 - 26, 2018.  Materials from the course are located [here](https://github.com/christianlangevin/gw3099_classrepo)
