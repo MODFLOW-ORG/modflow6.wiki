@@ -7,6 +7,11 @@
   
   - Advisor to the Committee: Michael Fienen, U.S. Geological Survey
 
+  - November 9, 2026
+     - Langevin, Bonelli, Russcher, Provost, Hughes, Fienen
+     - Preparations for Provost retirement
+     - Also preparing for Delft software days next week
+
   - November 2, 2026
       - Russcher, Hughes, Langevin, Morway, Provost, Bonelli
       - Latest release on 10/30 (6.8.2) out and live
