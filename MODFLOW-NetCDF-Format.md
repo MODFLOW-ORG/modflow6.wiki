@@ -4,21 +4,21 @@ This guide describes the supported formats of MODFLOW 6 NetCDF files. As NetCDF 
 # Overview
 Extended MODFLOW 6 can read and write version 4 (NetCDF-4) NetCDF files. Two different formats are supported for each (input and output) file type: a structured format and a `UGRID` based unstructured `LAYERED MESH` format. Each format aims to be cf-conventions compliant.
 
-All MODFLOW 6 NetCDF files correspond to a model. Output files contain arrays for the model dependent variable. Input files can contain package arrays that are supported as inputs from NetCDF files. These variables are indicated with red highlighting in `MODFLOW 6 - Description of Input and Output` (`mf6io.pdf`). Currently, supported inputs include `GRIDDATA` block arrays and `PERIOD` block arrays for `READASARRAYS` and `READARRAYGRID` based packages.
+All MODFLOW 6 NetCDF files correspond to a model. Output files contain arrays for the model dependent variable. Input files can contain package arrays that are supported as inputs from NetCDF files. These variables are indicated with red highlighting in `MODFLOW 6 - Description of Input and Output` (`mf6io.pdf`). Currently, supported inputs include `GRIDDATA` block arrays and `PERIOD` block arrays of the `RCHA` and `EVTA` (`READASARRAYS`) and `CHDG`, `DRNG`, `GHBG`, `RIVG` and `WELG` (`READARRAYGRID`) packages.
 
 ## Working with MODFLOW 6 NetCDF files from Python
 [FloPy 4](https://github.com/modflowpy/pyphoenix-project) is the next major version of FloPy, currently under active development. Unlike the existing FloPy `export_netcdf()` utility — which produces a separate legacy format not compatible with MODFLOW 6 native NetCDF I/O — FloPy 4 is designed from the ground up to create and consume MODFLOW 6 native NetCDF files. It is the recommended Python interface for working with the format described in this document.
 
-**Creating input files.** `flopy4.mf6.netcdf.NetCDFModel.from_model()` serializes a model's package arrays to a correctly-annotated NetCDF file. Passing `mesh="layered"` produces a UGRID Layered Mesh file; omitting it (or passing grid coordinates only) produces a structured file. `flopy4.mf6.write_context.WriteContext(use_netcdf=True)` then directs `sim.write()` to reference the NetCDF file rather than writing individual text-format array files.
+**Creating input files.** `flopy4.mf6.netcdf.NetCDFModel.from_model(gwf, netcdf_format=..., grid=..., time=...)` builds a correctly-annotated NetCDF input model from a model's package arrays, and `.to_netcdf(path)` writes the file. `netcdf_format=NetCDFFormat.LAYERED_MESH` (`flopy4.mf6.enums`) selects the UGRID Layered Mesh format; the default, `NetCDFFormat.STRUCTURED`, selects the structured format. Set `gwf.netcdf_input_file` to the file and write the simulation within `flopy4.mf6.write_context.WriteContext(use_netcdf=True)`; the package files then specify the arrays with the `NETCDF` keyword instead of writing them as text. `PERIOD` arrays are written with the slice contents described in [MODFLOW 6 NetCDF period input](#modflow-6-netcdf-period-input), as MODFLOW 6 exports them.
 
-**Reading output files.** After running extended MODFLOW 6 (see below), FloPy 4 can open the NetCDF output file directly. For `DISV`/UGRID output, `gwf.output.head` returns an `xugrid`-backed `UgridDataArray` that carries full mesh geometry, making it straightforward to plot or export to QGIS as a Mesh Layer.
+**Reading output files.** After running extended MODFLOW 6 (see below), FloPy 4 can open the NetCDF output file directly: `gwf.output.head` reads it when the model writes no OC head file (the binary grid file is also needed). For `DISV` output it returns an `xugrid`-backed `UgridDataArray` that carries full mesh geometry, making it straightforward to plot or export to QGIS as a Mesh Layer; for `DIS` output it returns an `xarray.DataArray`.
 
 **Extended MODFLOW 6 requirement.** NetCDF I/O requires the extended MODFLOW 6 build. FloPy 4 examples gate execution of NetCDF based simulations for this reason, which require NetCDF libraries compiled into the binary.
 
 Practical examples covering `DIS`-based structured grids, `DIS`-based UGRID layered mesh grids, and `DISV`-based vertex grids are available in the FloPy 4 repository: `twri.py`, `frenchman-flat.py`, and `circle.py`.
 
 ## Structured format
-MODFLOW 6 structured NetCDF files support `GWF`, `GWT` and `GWE` `DIS` based simulations. These files minimally define the `x`, `y`, `layer`, and `time` dimensions for data variables. `x`, `y`, and `layer` correspond to `ncol`, `nrow`, and `nlay` of the model discretization. A `z` auxiliary coordinate variable, dimensioned (`layer`, `y`, `x`), separately carries the real cell-center elevation -- distinct from `layer`, which is the discrete layer index. `GRIDDATA` arrays are dimensioned (`layer`, `y`, `x`) and have no `time` dimension. `PERIOD` arrays are dimensioned (`time`, `layer`, `y`, `x`), where the `time` dimension size equals `NPER`, the number of stress periods. Output files use a `time` dimension equal to the total number of simulation steps (the sum of `NSTP` across all stress periods).
+MODFLOW 6 structured NetCDF files support `GWF`, `GWT` and `GWE` `DIS` based simulations. These files define the `x`, `y` and `layer` dimensions, plus `time` when the file holds time-dependent data. `x`, `y`, and `layer` correspond to `ncol`, `nrow`, and `nlay` of the model discretization. A `z` auxiliary coordinate variable, dimensioned (`layer`, `y`, `x`), separately carries the real cell-center elevation -- distinct from `layer`, which is the discrete layer index. `GRIDDATA` arrays are dimensioned (`layer`, `y`, `x`), or (`y`, `x`), (`y`) or (`x`) for arrays such as `TOP`, `DELC` and `DELR`, and have no `time` dimension. `PERIOD` arrays are dimensioned (`time`, `layer`, `y`, `x`), or (`time`, `y`, `x`) for arrays defined per cell of a layer (`RCHA` and `EVTA`), where the `time` dimension size equals `NPER`, the number of stress periods. Output files use a `time` dimension equal to the total number of simulation steps (the sum of `NSTP` across all stress periods).
 
 ### GIS tool compatibility
 See [MODFLOW-NetCDF-External-Tools](MODFLOW-NetCDF-External-Tools) for how rotated/curvilinear structured grids display (or don't) in specific third-party GIS software, and how to choose between `UTL-NCF`'s CRS input options accordingly.
@@ -26,14 +26,14 @@ See [MODFLOW-NetCDF-External-Tools](MODFLOW-NetCDF-External-Tools) for how rotat
 ## UGRID Layered Mesh format
 MODFLOW 6 `UGRID Layered Mesh` NetCDF files support `GWF`, `GWT` and `GWE` `DIS` and `DISV` based simulations. Each grid based array variable in these file types is split into a set of layer variables. `NPF K` input data, for example, would be defined in 10 layer data variables when the grid has 10 layers. These files also differ from the structured variants because they contain a set of variables whose purpose is to geometrically define the grid.  This is advantageous for displaying the grid itself as well as data associated with the grid in applications that support reading the mesh, such as `QGIS`.
 
-`UGRID layered mesh` files minimally define the dimensions `nmesh_node`, `nmesh_face`, `max_nmesh_face_nodes`, `x` and `y`. `nmesh_node` and `nmesh_face` correspond to number of grid vertices and `ncpl`, respectively. `max_nmesh_face_nodes` corresponds to the maximum number of vertices in a cell, 4 when `modflow_grid` is `structured`. `x` and `y` are defined for input data that is associated with the row or column dimensions of a layer, for example `DELC` and `DELR`. `GRIDDATA` arrays are dimensioned (`nmesh_face`) with no `time` dimension. `PERIOD` arrays are dimensioned (`time`, `nmesh_face`) where the `time` dimension size equals `NPER`. Output files add a `time` dimension equal to the total number of simulation steps, with dependent variables dimensioned (`time`, `nmesh_face`) and split into one variable per layer.
+`UGRID layered mesh` files define the dimensions `nmesh_node`, `nmesh_face`, `max_nmesh_face_nodes` and `layer`. `nmesh_node` and `nmesh_face` correspond to number of grid vertices and `ncpl`, respectively. `max_nmesh_face_nodes` corresponds to the maximum number of vertices in a cell, 4 when `modflow_grid` is `structured`. `DIS` based files also define `x` and `y` for input data that is associated with the row or column dimensions of a layer, for example `DELC` and `DELR`. `GRIDDATA` arrays are dimensioned (`nmesh_face`) with no `time` dimension. `PERIOD` arrays are dimensioned (`time`, `nmesh_face`) where the `time` dimension size equals `NPER`. Output files add a `time` dimension equal to the total number of simulation steps, with dependent variables dimensioned (`time`, `nmesh_face`) and split into one variable per layer.
 
 ## MODFLOW 6 NetCDF output files
-Output NetCDF files contain the model dependent variable (e.g., hydraulic head for `GWF`, concentration for `GWT`). They are written once per simulation time step and contain no MODFLOW 6 specific attributes on data variables.
+Output NetCDF files contain the model dependent variable (e.g., hydraulic head for `GWF`, concentration for `GWT`). They are written once per simulation time step and contain no MODFLOW 6 specific attributes on data variables. Only the `GWF` head variable has a `units` attribute (the model length unit).
 
 For the structured format, the dependent variable is written as a single array dimensioned (`time`, `layer`, `y`, `x`), where `time` spans all simulation steps. For the `UGRID layered mesh` format, the dependent variable is split into one variable per layer (e.g., `head_l1`, `head_l2`, ...), each dimensioned (`time`, `nmesh_face`). Each layer variable carries `mesh` and `location` attributes to associate it with the UGRID mesh topology.
 
-When a coordinate reference system is configured (via `UTL-NCF`), both formats also write a `projection` variable carrying `wkt`/`crs_wkt` and, for supported projected CRS types, `grid_mapping_name` and CF-standard numeric grid_mapping parameters -- see [MODFLOW-NetCDF-External-Tools](MODFLOW-NetCDF-External-Tools) for how this is used by, and interacts with, specific GIS tools.
+When a coordinate reference system is configured (via `UTL-NCF`), both formats also write a `projection` variable carrying `crs_wkt` (the `CRS_WKT` input, or `WKT` when `CRS_WKT` is not given), `wkt` when `WKT` is given, and, for supported projected CRS types, `grid_mapping_name`. Structured files also carry the CF-standard numeric grid_mapping parameters -- see [MODFLOW-NetCDF-External-Tools](MODFLOW-NetCDF-External-Tools) for how this is used by, and interacts with, specific GIS tools.
 
 Global attributes on output files include `title`, `source`, `modflow_grid`, `modflow_model`, `history`, `Conventions`, and (for `UGRID Layered Mesh` output) `modflow_mesh`.
 
@@ -43,19 +43,33 @@ MODFLOW 6 NetCDF input files must define MODFLOW 6 specific attributes to be pro
 There are no specific requirements related to variable naming other than from the conventions themselves.
 
 ### MODFLOW 6 structured NetCDF input attributes
-Two file scoped attributes are required for structured NetCDF inputs: `modflow_grid` and `modflow_model`. `modflow_grid` describes the MODFLOW 6 discretization type and `modflow_model` describes the model type and name. For structured inputs, `modflow_grid` should always be set to `structured` (matching is case-insensitive).  The `modflow_model` attribute should be set to `MODFLOW model type: model name`, for example: `GWF6: GWF-VSC01-BND`
+The file scoped attribute `modflow_grid` is required for structured NetCDF inputs. It describes the MODFLOW 6 discretization type and should always be set to `structured` for structured inputs (matching is case-insensitive). MODFLOW 6 also writes a `modflow_model` attribute (`<model type>: <model name>`, for example `gwf: gwf_cf_conv`) to describe the file, but does not read it.
 
 Data variables intended to be read as MODFLOW 6 package input must be annotated correctly with MODFLOW 6 input attributes. Variables without the expected annotation will be ignored. The `modflow_input` attribute is always required while the `modflow_iaux` attribute is required for auxiliary variables. Use of these attributes are described in more detail below.
 
 ### MODFLOW 6 UGRID layered mesh input attributes
-File scoped attributes `modflow_grid` and `modflow_model` are required as described for the structured input. `DIS` based simulation input should set `modflow_grid` to `structured`, while `DISV` based simulation input should set `modflow_grid` to `vertex` (matching is case-insensitive). An additional `modflow_mesh` attribute is required for `UGRID` based NetCDF input files (the legacy unprefixed `mesh` name is also still accepted, for files written by older MODFLOW 6 versions). `UGRID Layered Mesh` files should set this attribute to `layered`.
+The file scoped attribute `modflow_grid` is required as described for the structured input. `DIS` based simulation input should set `modflow_grid` to `structured`, while `DISV` based simulation input should set `modflow_grid` to `vertex` (matching is case-insensitive). An additional `modflow_mesh` attribute is required for `UGRID` based NetCDF input files (the legacy unprefixed `mesh` name is also still accepted, for files written by older MODFLOW 6 versions). `UGRID Layered Mesh` files should set this attribute to `layered`.
 
-Data variables intended to be read as MODFLOW 6 package input must be annotated correctly with MODFLOW 6 input attributes. Variables without the expected annotation will be ignored. The `modflow_input` attribute is always required while the `modflow_iaux` attribute is required for auxiliary variables. Use of these attributes are described in more detail below. In addition, `UGRID layered mesh` input parameters must define the `layer` attribute and set it to the integer value of the layer that the data is associated with.
+Data variables intended to be read as MODFLOW 6 package input must be annotated correctly with MODFLOW 6 input attributes. Variables without the expected annotation will be ignored. The `modflow_input` attribute is always required while the `modflow_iaux` attribute is required for auxiliary variables. Use of these attributes are described in more detail below. In addition, each per-layer variable in a `UGRID layered mesh` file must define the `layer` attribute, set to the integer value of the layer that the data is associated with. Variables that are not split by layer (e.g. `TOP`, `DELR`, `DELC`), and all structured-file variables, must not define it.
 
 ### MODFLOW 6 `modflow_input` and `modflow_iaux` variable attributes
-The `modflow_input` variable scoped attribute is always required and corresponds to the variable model, package and input tag name. The model name should match the name in the `modflow_model` file scoped attribute. This name should also match a model name in the `mfsim.nam` models block. The package name is the MODFLOW 6 package name or type, described next. Base packages should use the package type as name, e.g. `NPF` or `DISV`. Stress packages should use the package name in the model name file packages block, or the FloPy generated name when the packages block does not define a name.
+The `modflow_input` variable scoped attribute is always required and corresponds to the variable model, package and input tag name (`<model>/<package>/<tag>`). The model part is not checked; the file applies to the model whose name file lists it. The package name is the MODFLOW 6 package name or type, described next. Base packages should use the package type as name, e.g. `NPF` or `DISV`. Stress packages should use the package name given in the model name file packages block or, when none is given, the MODFLOW 6 default name `<TYPE>-<N>` (e.g. `WEL-1` for the first `WEL` package).
 
 The `modflow_iaux` variable is an additional attribute required only for auxiliary array variables. MODFLOW 6 auxiliary variables are configured with the `AUXILIARY` keyword in supported options blocks. This keyword is associated with a list of auxiliary names, for example `TEMPERATURE` followed by `SALINITY`. `modflow_iaux` should be set to the position in the auxiliary list for each input aux array. Here, any input data associated with the `TEMPERATURE` auxiliary should set `modflow_iaux` to 1 while any `SALINITY` array should set `modflow_iaux` to 2.
+
+## MODFLOW 6 NetCDF period input
+`PERIOD` block arrays are dimensioned (`time`, ...), where the `time` dimension equals `NPER`. Each slice holds the input given for that stress period: values given in a `PERIOD` block are held in later stress periods until they are given again. A slice holds the variable `_FillValue` where no values have been given:
+- for an array that has not been given;
+- for an array given as a time-array series (`TIMEARRAYSERIES`), from the stress period it is given until values are given again. For array input (`READASARRAYS`), a series applies until the next `PERIOD` block; if that block does not specify the array, MODFLOW 6 sets the array to zero, and its slices hold the fill value until values are given;
+- for grid array input (`READARRAYGRID`: `CHDG`, `DRNG`, `GHBG`, `RIVG` and `WELG`), at cells that are not boundaries in that stress period. The boundary cells are the active cells with a value (not `3.0E+30`) in the first array given in the `PERIOD` block, whether a stress or an auxiliary array. An empty `PERIOD` block removes all boundaries.
+
+For grid array input, an array not given in a `PERIOD` block keeps its values by position in the list of boundary cells, so every array should be given again when the boundary cells change.
+
+The layer index arrays `irch` (`RCHA`) and `ievt` (`EVTA`) hold 1 until they are given.
+
+The `time` coordinate holds the start of each stress period and has bounds (`time:bounds = "time_bnds"`) that give the start and end of each stress period. Real period variables have `cell_methods = "time: mean"`; integer period variables have no `cell_methods`. Input variables have no `units` attribute.
+
+A slice is read only for an array specified with the `NETCDF` keyword in the `PERIOD` block for that stress period. A file written with the `EXPORT_ARRAY_NETCDF` option in `VALIDATE` mode can be used as input either with the original `PERIOD` blocks, specifying arrays with the `NETCDF` keyword in place of their values, or with a `PERIOD` block for every stress period that specifies every array that has input. Time-array series are not exported, and their `TIMEARRAYSERIES` entries must remain in the package file; with a `PERIOD` block for every stress period, the `TIMEARRAYSERIES` entry of array input (`READASARRAYS`) must be repeated in every block while the series applies. Files exported by earlier versions of MODFLOW 6 hold slices only for the arrays given in each `PERIOD` block and should be used with their original `PERIOD` blocks.
 
 ## EXAMPLES
 The examples below show ASCII header dumps produced by the `ncdump` NetCDF command line utility. Dataset dimensions are listed first, followed by variable definitions with their attributes. Dataset scoped (global) attributes appear in the last section.
@@ -125,17 +139,17 @@ variables:
 
 // global attributes:
 		:title = "GWF_CF_CONV hydraulic head" ;
-		:source = "MODFLOW 6 6.9.0.dev0" ;
+		:source = "MODFLOW 6 6.9.0.dev0+9e6f4dd6bf" ;
 		:modflow_grid = "structured" ;
 		:modflow_model = "gwf: gwf_cf_conv" ;
-		:history = "first created 2026/9/18 17:7:54.750" ;
+		:history = "first created 2026/11/19 9:55:37.233" ;
 		:Conventions = "CF-1.13" ;
 }
 ```
 
 #### Rotated grid without CRS_WKT rotation encoding
 
-For a rotated grid (`ANGROT != 0`), grid rotation can only be encoded by wrapping a valid WKT2 `PROJCRS` supplied via `CRS_WKT` in a derived CRS (see [MODFLOW-NetCDF-External-Tools](MODFLOW-NetCDF-External-Tools)). If `CRS_WKT` is omitted (only `WKT` supplied) or is not a recognized WKT2 `PROJCRS`, `crs_wkt` falls back to that text unmodified and MODFLOW 6 emits a warning -- and, for structured format, `x`/`y` no longer carry `axis`/`standard_name`, since asserting them would incorrectly claim the grid-local values are true projected positions. Everything else is unaffected. This is what causes GDAL's "not a Longitude/X (Latitude/Y) dimension" warning noted in the External Tools page.
+For a rotated grid (`ANGROT != 0`), grid rotation can only be encoded by wrapping a valid WKT2 `PROJCRS` supplied via `CRS_WKT` in a derived CRS (see [MODFLOW-NetCDF-External-Tools](MODFLOW-NetCDF-External-Tools)). If `CRS_WKT` is omitted (only `WKT` supplied) or is not a recognized WKT2 `PROJCRS`, `crs_wkt` falls back to that text unmodified and MODFLOW 6 emits a warning -- and, for structured format, `x`/`y` no longer carry `axis`/`standard_name`, since asserting them would incorrectly claim the grid-local values are true projected positions. A rotated structured grid with no CRS configured also has `x`/`y` without `axis`/`standard_name`. Everything else is unaffected. This is what causes GDAL's "not a Longitude/X (Latitude/Y) dimension" warning noted in the External Tools page.
 
 ```
 	double y(y) ;
@@ -156,9 +170,9 @@ UGRID Layered Mesh format is unaffected by this -- it already stores true node/f
 
 ### Structured input file
 
-The following is the header for the corresponding structured `GWF` input file. The file contains `GRIDDATA` arrays (e.g., `dis_botm`, `npf_k`) dimensioned (`layer`, `y`, `x`) and `PERIOD` arrays (e.g., `wel-1_q`) dimensioned (`time`, `layer`, `y`, `x`). For input files, the `time` dimension equals `NPER`, the number of stress periods. Each input variable carries a `modflow_input` attribute identifying the model, package, and parameter. Auxiliary variables additionally carry a `modflow_iaux` attribute -- note `ghb-1` has two auxiliary variables, `modflow_iaux = 1` for `concentration` and `= 2` for `density`.
+The following is the header for a structured `GWF` input file from a different model (the Henry problem). The file contains `GRIDDATA` arrays (e.g., `dis_botm`, `npf_k`) dimensioned (`layer`, `y`, `x`) and `PERIOD` arrays (e.g., `wel-1_q`) dimensioned (`time`, `layer`, `y`, `x`). For input files, the `time` dimension equals `NPER`, the number of stress periods, and the `time` coordinate has stress period bounds (`time_bnds`). Each input variable carries a `modflow_input` attribute identifying the model, package, and parameter. Auxiliary variables additionally carry a `modflow_iaux` attribute -- note `ghb-1` has two auxiliary variables, `modflow_iaux = 1` for `concentration` and `= 2` for `density`.
 
-Note that even though this model has 20 layers, a single structured variable covers all layers. As the input file for the model below has 20 layers, the number of variables in a UGRID based representation of the same input data would be more than 20 times higher, which would include grid variables. The size of the files would be more comparable, however, as the amount of user input data would be the same.
+Note that even though this model has 20 layers, a single structured variable covers all layers. As the input file for the model below has 20 layers, a UGRID based representation of the same input data would split each layered data variable into 20 layer variables and would also include the mesh variables. The size of the files would be more comparable, however, as the amount of user input data would be the same.
 
 ```
 netcdf gwf_henrynr01.structured {
@@ -175,6 +189,8 @@ variables:
 		time:axis = "T" ;
 		time:standard_name = "time" ;
 		time:long_name = "time" ;
+		time:bounds = "time_bnds" ;
+	double time_bnds(time, bnd) ;
 	int layer(layer) ;
 		layer:units = "1" ;
 		layer:axis = "Z" ;
@@ -201,58 +217,58 @@ variables:
 		z:long_name = "cell center elevation" ;
 	double wel-1_q(time, layer, y, x) ;
 		wel-1_q:_FillValue = 3.e+30 ;
-		wel-1_q:units = "m" ;
+		wel-1_q:cell_methods = "time: mean" ;
 		wel-1_q:long_name = "wel-1 well rate" ;
 		wel-1_q:coordinates = "z" ;
 		wel-1_q:modflow_input = "gwf_henrynr01/wel-1/q" ;
 	double wel-1_concentration(time, layer, y, x) ;
 		wel-1_concentration:_FillValue = 3.e+30 ;
-		wel-1_concentration:units = "m" ;
+		wel-1_concentration:cell_methods = "time: mean" ;
 		wel-1_concentration:long_name = "wel-1 well auxiliary variable iaux concentration" ;
 		wel-1_concentration:coordinates = "z" ;
 		wel-1_concentration:modflow_input = "gwf_henrynr01/wel-1/aux" ;
 		wel-1_concentration:modflow_iaux = 1 ;
 	double drn-1_elev(time, layer, y, x) ;
 		drn-1_elev:_FillValue = 3.e+30 ;
-		drn-1_elev:units = "m" ;
+		drn-1_elev:cell_methods = "time: mean" ;
 		drn-1_elev:long_name = "drn-1 drain elevation" ;
 		drn-1_elev:coordinates = "z" ;
 		drn-1_elev:modflow_input = "gwf_henrynr01/drn-1/elev" ;
 	double drn-1_cond(time, layer, y, x) ;
 		drn-1_cond:_FillValue = 3.e+30 ;
-		drn-1_cond:units = "m" ;
+		drn-1_cond:cell_methods = "time: mean" ;
 		drn-1_cond:long_name = "drn-1 drain conductance" ;
 		drn-1_cond:coordinates = "z" ;
 		drn-1_cond:modflow_input = "gwf_henrynr01/drn-1/cond" ;
 	double drn-1_concentration(time, layer, y, x) ;
 		drn-1_concentration:_FillValue = 3.e+30 ;
-		drn-1_concentration:units = "m" ;
+		drn-1_concentration:cell_methods = "time: mean" ;
 		drn-1_concentration:long_name = "drn-1 drain auxiliary variable iaux concentration" ;
 		drn-1_concentration:coordinates = "z" ;
 		drn-1_concentration:modflow_input = "gwf_henrynr01/drn-1/aux" ;
 		drn-1_concentration:modflow_iaux = 1 ;
 	double ghb-1_bhead(time, layer, y, x) ;
 		ghb-1_bhead:_FillValue = 3.e+30 ;
-		ghb-1_bhead:units = "m" ;
+		ghb-1_bhead:cell_methods = "time: mean" ;
 		ghb-1_bhead:long_name = "ghb-1 boundary head" ;
 		ghb-1_bhead:coordinates = "z" ;
 		ghb-1_bhead:modflow_input = "gwf_henrynr01/ghb-1/bhead" ;
 	double ghb-1_cond(time, layer, y, x) ;
 		ghb-1_cond:_FillValue = 3.e+30 ;
-		ghb-1_cond:units = "m" ;
+		ghb-1_cond:cell_methods = "time: mean" ;
 		ghb-1_cond:long_name = "ghb-1 boundary conductance" ;
 		ghb-1_cond:coordinates = "z" ;
 		ghb-1_cond:modflow_input = "gwf_henrynr01/ghb-1/cond" ;
 	double ghb-1_concentration(time, layer, y, x) ;
 		ghb-1_concentration:_FillValue = 3.e+30 ;
-		ghb-1_concentration:units = "m" ;
+		ghb-1_concentration:cell_methods = "time: mean" ;
 		ghb-1_concentration:long_name = "ghb-1 general-head boundary auxiliary variable iaux concentration" ;
 		ghb-1_concentration:coordinates = "z" ;
 		ghb-1_concentration:modflow_input = "gwf_henrynr01/ghb-1/aux" ;
 		ghb-1_concentration:modflow_iaux = 1 ;
 	double ghb-1_density(time, layer, y, x) ;
 		ghb-1_density:_FillValue = 3.e+30 ;
-		ghb-1_density:units = "m" ;
+		ghb-1_density:cell_methods = "time: mean" ;
 		ghb-1_density:long_name = "ghb-1 general-head boundary auxiliary variable iaux density" ;
 		ghb-1_density:coordinates = "z" ;
 		ghb-1_density:modflow_input = "gwf_henrynr01/ghb-1/aux" ;
@@ -312,10 +328,10 @@ variables:
 
 // global attributes:
 		:title = "GWF_HENRYNR01 hydraulic head array input" ;
-		:source = "MODFLOW 6 6.9.0.dev0" ;
+		:source = "MODFLOW 6 6.9.0.dev0+9e6f4dd6bf" ;
 		:modflow_grid = "structured" ;
 		:modflow_model = "gwf: gwf_henrynr01" ;
-		:history = "first created 2026/9/18 17:15:18.436" ;
+		:history = "first created 2026/11/19 9:57:48.416" ;
 		:Conventions = "CF-1.13" ;
 }
 ```
@@ -386,7 +402,6 @@ variables:
 		mesh_face_nodes:_FillValue = -2147483647 ;
 		mesh_face_nodes:start_index = 1 ;
 	double concentration_l1(time, nmesh_face) ;
-		concentration_l1:units = "m" ;
 		concentration_l1:long_name = "concentration (layer 1)" ;
 		concentration_l1:_FillValue = 1.e+30 ;
 		concentration_l1:cell_methods = "time: point" ;
@@ -397,11 +412,11 @@ variables:
 
 // global attributes:
 		:title = "GWT_DSP01A concentration" ;
-		:source = "MODFLOW 6 6.9.0.dev0" ;
+		:source = "MODFLOW 6 6.9.0.dev0+9e6f4dd6bf" ;
 		:modflow_grid = "structured" ;
 		:modflow_mesh = "layered" ;
 		:modflow_model = "gwt: gwt_dsp01a" ;
-		:history = "first created 2026/9/18 17:16:49.442" ;
+		:history = "first created 2026/11/19 9:55:50.438" ;
 		:Conventions = "CF-1.13 UGRID-1.0" ;
 }
 ```
@@ -546,11 +561,11 @@ variables:
 
 // global attributes:
 		:title = "GWT_DSP01A concentration array input" ;
-		:source = "MODFLOW 6 6.9.0.dev0" ;
+		:source = "MODFLOW 6 6.9.0.dev0+9e6f4dd6bf" ;
 		:modflow_grid = "structured" ;
 		:modflow_mesh = "layered" ;
 		:modflow_model = "gwt: gwt_dsp01a" ;
-		:history = "first created 2026/9/18 17:16:49.383" ;
+		:history = "first created 2026/11/19 9:55:50.295" ;
 		:Conventions = "CF-1.13 UGRID-1.0" ;
 }
 ```
