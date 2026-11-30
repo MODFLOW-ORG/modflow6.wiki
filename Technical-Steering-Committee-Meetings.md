@@ -7,6 +7,11 @@
   
   - Advisor to the Committee: Michael Fienen, U.S. Geological Survey
 
+ - November 30, 2026
+    - Morway, Bonelli, Hughes, Russcher, Fienen
+    - Recap from successful Delft software days
+    - Discussion of how to handle noticeable increase in AI-generated contributions and best ways to handle contribution models.
+
   - November 9, 2026
      - Langevin, Bonelli, Russcher, Provost, Hughes, Fienen
      - Preparations for Provost retirement
