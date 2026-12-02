@@ -1,7 +1,7 @@
 # Tentative MODFLOW 6 Development Plans
 
 ## MODFLOW 6.9.0
-* Stranded Mass above the water table 
+* Stranded Mass above the water table in GWT 
 * Ultimate TVD
 * Backward particle tracking
 * IDOMAIN subsetting in transport and particle tracking models
