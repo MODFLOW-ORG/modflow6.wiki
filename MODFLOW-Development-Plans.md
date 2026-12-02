@@ -1,15 +1,15 @@
 # Tentative MODFLOW 6 Development Plans
 
 ## MODFLOW 6.9.0
-* Joe's existing new material 
+* Stranded Mass above the water table 
 * Ultimate TVD
 * Backward particle tracking
-* IDomain subsetting in transport and particle tracking models
+* IDOMAIN subsetting in transport and particle tracking models
 
 ## MODFLOW 6.10.0
 * SWI
 * Transient Active Cells (TAC) initially GWF only
-* Particle tracking across models?
+* Particle tracking across models
 
 ## MODFLOW 6.11.0
 * Richard's Flow formulation for Node-Property Flow (NPF) Package
