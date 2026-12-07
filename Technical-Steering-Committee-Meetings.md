@@ -7,6 +7,11 @@
   
   - Advisor to the Committee: Michael Fienen, U.S. Geological Survey
 
+ - December 7, 2026
+   - Morway, Bonelli, Hughes, Russcher, Langevin, Fienen
+   - Joe Hughes suggested language in the CONTRIBUTING.md file outlining a distinction between major and minor changes to the code. 
+   - More discussion on the volume of code changes increasing with agentic development and the ongoing role of human review.
+
  - November 30, 2026
     - Morway, Bonelli, Hughes, Russcher, Fienen
     - Recap from successful Delft software days
