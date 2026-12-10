@@ -20,7 +20,7 @@
 * Process-Based Stream Temperature Model
 
 ## Miscellaneous Ongoing Efforts
-* Creating packages from memory
+* Creating packages from memory using the API
 * Conductance recalculation as needed for API
 * Condense advanced package functionality into parent class
 
